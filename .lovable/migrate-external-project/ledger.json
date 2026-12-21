@@ -1,0 +1,100 @@
+[
+  {
+    "capability": "code",
+    "source": "React/Vite website with 16 routes and multilingual UI",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Inspect call sites and implement or document blocker"
+  },
+  {
+    "capability": "schema",
+    "source": "Supabase types and three Drizzle migrations",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Inspect call sites and implement or document blocker"
+  },
+  {
+    "capability": "records",
+    "source": "No application record export attached",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Inspect call sites and implement or document blocker"
+  },
+  {
+    "capability": "auth identities",
+    "source": "Email/password admin login, MFA, staff invitation; no user export",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Inspect call sites and implement or document blocker"
+  },
+  {
+    "capability": "authorization",
+    "source": "Admin/staff roles and MFA-protected document operations",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Inspect call sites and implement or document blocker"
+  },
+  {
+    "capability": "uploaded file bytes",
+    "source": "Bundled images/videos; existing private documents not bundled",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Inspect call sites and implement or document blocker"
+  },
+  {
+    "capability": "external providers",
+    "source": "Discord notifications and Lovable AI chat",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Inspect call sites and implement or document blocker"
+  },
+  {
+    "capability": "public endpoints",
+    "source": "Certificate verification, contact notifications, chat, password reset",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Inspect call sites and implement or document blocker"
+  },
+  {
+    "capability": "callbacks",
+    "source": "Password reset redirect",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Inspect call sites and implement or document blocker"
+  },
+  {
+    "capability": "webhooks",
+    "source": "Discord outbound webhook",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Inspect call sites and implement or document blocker"
+  },
+  {
+    "capability": "schedules",
+    "source": "Cron auth helper; no scheduled job detected yet",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Inspect call sites and implement or document blocker"
+  },
+  {
+    "capability": "secrets",
+    "source": "Discord webhook missing; source environment excluded",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Inspect call sites and implement or document blocker"
+  },
+  {
+    "capability": "cutover",
+    "source": "Published domain and provider URLs must be updated after publishing",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Inspect call sites and implement or document blocker"
+  },
+  {
+    "capability": "verification",
+    "source": "Pending migrated app checks",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Inspect call sites and implement or document blocker"
+  }
+]

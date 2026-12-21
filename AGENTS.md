@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture
+- Keep the imported ByteKenji experience on TanStack Start with the compatibility shim for legacy navigation, so original page behaviour survives.
+- Use Lovable Cloud for accounts, document data and private PDFs; enforce roles and authenticator assurance in row policies.
+- Keep public HTTP services in TanStack server routes and AI calls on the Lovable Gateway SDK, so all server logic publishes together.

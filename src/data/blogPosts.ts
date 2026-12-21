@@ -1,0 +1,43 @@
+export const blogPosts = [
+  {
+    id: 1,
+    slug: "how-bytekenji-was-founded",
+    title: "How ByteKenji Was Founded",
+    image: "https://images.unsplash.com/photo-1551836022-deb4988cc6c0?w=800&h=500&fit=crop",
+    date: "Dec 14, 2025",
+    featured: true,
+    content: `ByteKenji began with a simple idea: make polished, high-quality digital experiences accessible to more businesses. Early web projects showed how much companies needed a thoughtful partner who could bring design and technology together.\n\nMany businesses struggled to find affordable, reliable web design and development. ByteKenji was created to bridge that gap — offering considered digital work with a practical, collaborative approach.\n\nStarting from a small workspace in Mumbai, the team focused on pixel-perfect design and clean, performant code. Today, ByteKenji continues to grow, driven by a commitment to quality, innovation, and client satisfaction.`,
+  },
+  {
+    id: 2,
+    slug: "our-vision",
+    title: "Our Vision",
+    image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&h=500&fit=crop",
+    date: "Dec 8, 2025",
+    content: `At ByteKenji, our vision extends beyond just building websites. We aim to transform how businesses connect with their audiences in the digital space.\n\nWe envision a future where every business, regardless of size, has access to world-class digital experiences. Where websites aren't just online brochures, but powerful tools that drive growth, engagement, and lasting impressions.\n\nOur approach combines cutting-edge technology with thoughtful design principles. We stay ahead of industry trends — from AI-powered experiences to immersive 3D animations — ensuring our clients always have a competitive edge.\n\nWe're building more than a web agency. We're building a movement toward better, more accessible, and more impactful digital experiences for everyone.`,
+  },
+  {
+    id: 3,
+    slug: "optimizing-core-web-vitals",
+    title: "Optimizing Core Web Vitals for Business Growth",
+    image: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&h=500&fit=crop",
+    date: "Dec 3, 2025",
+    content: `Core Web Vitals have become a critical factor in both user experience and search engine rankings. Understanding and optimizing these metrics can directly impact your business growth.\n\n**Largest Contentful Paint (LCP)** measures loading performance. Aim for LCP within 2.5 seconds. Optimize images, use lazy loading, and leverage CDNs to achieve this.\n\n**First Input Delay (FID)** measures interactivity. Keep JavaScript execution minimal and break up long tasks to ensure your site responds quickly to user interactions.\n\n**Cumulative Layout Shift (CLS)** measures visual stability. Always set dimensions on images and videos, and avoid inserting content above existing content dynamically.\n\nAt ByteKenji, we build every project with these metrics in mind from day one, ensuring our clients' websites perform exceptionally well on all fronts.`,
+  },
+  {
+    id: 4,
+    slug: "designing-accessible-websites",
+    title: "Designing Accessible Websites That Convert",
+    image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=500&fit=crop",
+    date: "Nov 28, 2025",
+    content: `Accessibility isn't just a legal requirement — it's a business advantage. Websites that are accessible to all users naturally convert better because they remove barriers to engagement.\n\nKey accessibility principles we follow at ByteKenji include proper color contrast ratios, keyboard navigation support, semantic HTML structure, and comprehensive alt text for images.\n\nWe also focus on responsive design that adapts to assistive technologies, clear and consistent navigation patterns, and form labels that work with screen readers.\n\nThe result? Websites that reach a wider audience, rank better in search engines, and provide a superior experience for every visitor. Accessibility and great design aren't mutually exclusive — they're complementary.`,
+  },
+  {
+    id: 5,
+    slug: "modern-web-architecture",
+    title: "Modern Web Architecture: Jamstack, SSR, and You",
+    image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&h=500&fit=crop",
+    date: "Nov 25, 2025",
+    content: `The web development landscape has evolved dramatically. Understanding modern architecture patterns helps you make informed decisions about your next project.\n\n**Jamstack** (JavaScript, APIs, Markup) offers incredible performance by pre-rendering pages at build time. It's perfect for content-heavy sites, blogs, and marketing pages.\n\n**Server-Side Rendering (SSR)** generates pages on each request, ideal for dynamic content that changes frequently. Frameworks like Next.js make this approach accessible and performant.\n\n**Static Site Generation (SSG)** combines the best of both worlds — pre-built pages with the ability to revalidate and update content without full rebuilds.\n\nAt ByteKenji, we evaluate each project's needs and recommend the architecture that best serves your goals, whether that's blazing-fast static sites or dynamic, data-driven applications.`,
+  },
+];
