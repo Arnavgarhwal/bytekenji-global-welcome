@@ -209,7 +209,7 @@ const Admin = () => {
     setPasswordLinkSent(false);
     // The backend sends the link only to emails the administrator registered.
     const { error } = await invokeAppFunction("request-password-reset", {
-      body: { email: email.trim().toLowerCase() },
+      body: { email: email.trim().toLowerCase(), appOrigin: window.location.origin },
     });
     if (error) {
       setErrorMessage("We couldn't send the email just now. Please wait a minute and try again.");

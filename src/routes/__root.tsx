@@ -20,6 +20,8 @@ import { ScrollProgress } from "@/components/ScrollProgress";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { useSmoothScroll } from "@/hooks/use-smooth-scroll";
 import { detectClientLanguage } from "@/i18n";
+import { supabase } from "@/integrations/supabase/client";
+import { isPasswordRecoveryCallback } from "@/lib/password-recovery";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -131,9 +133,29 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const router = useRouter();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   useSmoothScroll();
   useEffect(() => { detectClientLanguage(); }, []);
+  useEffect(() => {
+    // Older emails may fall back to the site's homepage. Keep their callback intact
+    // and also handle PASSWORD_RECOVERY if the auth client already consumed the hash.
+    const openReset = (hash = "") => {
+      if (window.location.pathname !== "/reset-password") {
+        void router.navigate({ to: "/reset-password", hash: hash.replace(/^#/, ""), replace: true });
+      }
+    };
+    if (isPasswordRecoveryCallback(window.location.search, window.location.hash)) {
+      // Auth errors can arrive in the query rather than the fragment.
+      const callback = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+      new URLSearchParams(window.location.search).forEach((value, key) => callback.set(key, value));
+      openReset(callback.toString());
+    }
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
+      if (event === "PASSWORD_RECOVERY") openReset();
+    });
+    return () => subscription.unsubscribe();
+  }, [router]);
 
   return (
     <QueryClientProvider client={queryClient}>

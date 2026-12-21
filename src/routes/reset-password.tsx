@@ -23,6 +23,10 @@ const ResetPassword = () => {
     let active = true;
     let settled = false;
     const linkFailed = window.location.hash.includes("error=") || window.location.search.includes("error=");
+    if (linkFailed) {
+      setStage("invalid");
+      return;
+    }
 
     const prepare = async () => {
       if (settled || !active) return;
