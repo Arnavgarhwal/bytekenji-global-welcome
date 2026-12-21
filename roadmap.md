@@ -2,7 +2,8 @@
 - Pending: existing application/user exports and private document PDFs from the original project.
 - Pending: imported-user email verification, password setup, MFA, document create/issue/download/delete and cross-user access checks.
 - Pending: AI credits; chat reached the gateway but returned a credit-required response.
-- Pending: publish and verify auth redirects, custom domains, and legacy certificate-link continuity.
+- Done: QR codes use the reachable public site; the real internship verification page was checked without sign-in.
+- Pending: open each already-issued internship PDF with **Update QR**, then download and replace its old copy.
 
 # Current updates
 - Done: password recovery callbacks open the new-password page even when an email falls back to the homepage; reset links use the verified browser origin.

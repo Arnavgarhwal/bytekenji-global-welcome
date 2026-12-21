@@ -2,7 +2,7 @@ import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "@/lib/router-compat";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { Download, ExternalLink, FileDown, Pencil, Trash2 } from "lucide-react";
+import { Download, ExternalLink, FileDown, Pencil, RefreshCcw, Trash2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -202,6 +202,12 @@ export const DocumentGenerator = ({ docType, isAdmin }: { docType: DocType; isAd
     downloadBlob(data, pdfFileName(row.reference_no, row.recipient_name));
   }, "Could not download the PDF.");
 
+  const updateQr = (id: string) => rowAction(id, async () => {
+    const file = await issueDocument(id);
+    setReadyFile(file);
+    toast.success("QR code updated. Download the new PDF and replace the old copy.");
+  }, "Could not update the QR code.");
+
   const editDraft = (id: string) => rowAction(id, async () => {
     const { data, error } = await supabase.from("internship_documents").select("form_data, template_id, internship_id").eq("id", id).single();
     if (error) throw error;
@@ -355,7 +361,7 @@ export const DocumentGenerator = ({ docType, isAdmin }: { docType: DocType; isAd
                       <TableCell>
                         <div className="flex flex-wrap justify-end gap-1">
                           {row.pdf_path
-                            ? <Button variant="ghost" size="sm" disabled={busyRow === row.id} onClick={() => void downloadStored(row)}><Download className="mr-1 h-4 w-4" /> PDF</Button>
+                            ? <><Button variant="ghost" size="sm" disabled={busyRow === row.id} onClick={() => void downloadStored(row)}><Download className="mr-1 h-4 w-4" /> PDF</Button>{config.qr === "verify" && row.verification_code && <Button variant="ghost" size="sm" disabled={busyRow === row.id} onClick={() => void updateQr(row.id)}><RefreshCcw className="mr-1 h-4 w-4" /> Update QR</Button>}</>
                             : <Button variant="ghost" size="sm" disabled={busyRow === row.id} onClick={() => void changeStatus(row, "issued")}><FileDown className="mr-1 h-4 w-4" /> Generate PDF</Button>}
                           {row.status === "draft" && <Button variant="ghost" size="sm" disabled={busyRow === row.id} onClick={() => void editDraft(row.id)}><Pencil className="mr-1 h-4 w-4" /> Edit</Button>}
                           {row.verification_code && <Button variant="ghost" size="sm" asChild><Link to={`/verify/${row.verification_code}`} target="_blank"><ExternalLink className="mr-1 h-4 w-4" /> Verify page</Link></Button>}
