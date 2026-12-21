@@ -166,7 +166,7 @@ function RootComponent() {
           <div className="relative" style={{ zIndex: 2 }}>
             <ScrollProgress /><ScrollToTop />
             <Outlet />
-            {!/^\/admin(?:\/|$)/.test(pathname) && <AppointmentBooking />}
+            {!/^\/(?:admin|verify)(?:\/|$)/.test(pathname) && <AppointmentBooking />}
           </div>
         </TooltipProvider>
       </ThemeProvider>
