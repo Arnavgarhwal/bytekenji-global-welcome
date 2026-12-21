@@ -8,6 +8,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { AdminWorkspace } from "@/components/admin/AdminWorkspace";
+import { adminMfaStage } from "@/lib/admin-mfa";
 
 type Stage = "loading" | "signed-out" | "checking" | "enroll" | "verify" | "recovery" | "recovery-codes" | "ready" | "denied" | "error";
 
@@ -45,8 +46,25 @@ const Admin = () => {
       setUserEmail(user?.email ?? "");
       setStage(user ? "checking" : "signed-out");
     };
-    supabase.auth.getSession().then(({ data }) => applySession(data.session?.user ?? null));
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => applySession(session?.user ?? null));
+    supabase.auth.getSession().then(({ data }) => applySession(data.session?.user ?? null)).catch(() => {
+      if (active) {
+        setErrorMessage("Could not check your session. Please reload and sign in again.");
+        setStage("error");
+      }
+    });
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === "INITIAL_SESSION") return;
+      applySession(session?.user ?? null);
+      if (active && session?.user) setRefreshKey((key) => key + 1);
+      if (active && !session) {
+        setRole("");
+        setPassword("");
+        setQrCode("");
+        setTotpCode("");
+        setRecoveryCodes([]);
+        setRecoveryAccepted(false);
+      }
+    });
     return () => {
       active = false;
       subscription.unsubscribe();
@@ -81,13 +99,13 @@ const Admin = () => {
       }
       setRole(roleRow.role);
 
-      const [{ data: factors, error: factorError }, { data: assurance }] = await Promise.all([
+      const [{ data: factors, error: factorError }, { data: assurance, error: assuranceError }] = await Promise.all([
         supabase.auth.mfa.listFactors(),
         supabase.auth.mfa.getAuthenticatorAssuranceLevel(),
       ]);
       if (!active) return;
-      if (factorError) {
-        setErrorMessage(factorError.message);
+      if (factorError || assuranceError) {
+        setErrorMessage("Could not confirm authenticator protection. Please try signing in again.");
         setStage("error");
         return;
       }
@@ -98,10 +116,12 @@ const Admin = () => {
         return;
       }
       setFactorId(verifiedTotp.id);
-      const { data: recoveryGrant } = await (supabase as any).rpc("has_mfa_admin_access");
+      const { data: recoveryGrant, error: recoveryError } = await supabase.rpc("has_mfa_admin_access");
       if (!active) return;
-      if (assurance?.currentLevel !== "aal2" && !recoveryGrant) {
-        setStage("verify");
+      const mfaStage = adminMfaStage(true, assurance?.currentLevel, recoveryGrant === true, Boolean(recoveryError));
+      if (mfaStage !== "authorized") {
+        if (mfaStage === "error") setErrorMessage("Could not confirm secure access. Please sign in again.");
+        setStage(mfaStage);
         return;
       }
       const { data: hasCodes, error: codesError } = await (supabase as any).rpc("has_my_mfa_recovery_codes");
@@ -131,7 +151,12 @@ const Admin = () => {
 
     if (userEmail) {
       setStage("checking");
-      void checkAccess();
+      void checkAccess().catch(() => {
+        if (active) {
+          setErrorMessage("Could not confirm secure access. Please sign in again.");
+          setStage("error");
+        }
+      });
     } else {
       setRole("");
     }
@@ -219,7 +244,11 @@ const Admin = () => {
   };
 
   const signOut = async () => {
-    await supabase.auth.signOut();
+    const { error } = await supabase.auth.signOut();
+    if (error) {
+      setErrorMessage("Could not sign out. Please try again.");
+      return;
+    }
     setStage("signed-out");
   };
 
@@ -308,7 +337,7 @@ const Admin = () => {
             )}
             {stage === "recovery" && (
               <form onSubmit={useRecoveryCode} className="mt-5 space-y-4">
-                <p className="text-sm text-muted-foreground">Each recovery code works once and grants a short, ten-minute admin session. Store unused codes somewhere private.</p>
+                <p className="text-sm text-muted-foreground">Each recovery code works once and grants a short, fifteen-minute admin session. Store unused codes somewhere private.</p>
                 <Input aria-label="Recovery code" autoComplete="off" required value={recoveryInput} onChange={(event) => setRecoveryInput(event.target.value)} />
                 <Button type="submit" className="w-full">Use recovery code</Button>
                 <button type="button" className="text-sm text-primary underline" onClick={() => setStage("verify")}>Back to authenticator code</button>
@@ -321,7 +350,7 @@ const Admin = () => {
           <section className="rounded-2xl border border-border bg-card p-6 md:p-8">
             <h2 className="font-display text-xl font-semibold">Save your recovery codes</h2>
             <p className="mt-2 text-sm text-muted-foreground">These ten codes are shown once and stored only as one-way hashes. Each is valid for one use. Save them before continuing.</p>
-            <div className="mt-5 grid grid-cols-2 gap-2 rounded-xl bg-background p-4 font-mono text-sm">
+            <div className="mt-5 grid grid-cols-1 gap-2 rounded-xl bg-background p-4 font-mono text-xs sm:grid-cols-2 sm:text-sm">
               {recoveryCodes.map((code) => <code key={code}>{code}</code>)}
             </div>
             <Button variant="outline" className="mt-4" onClick={() => navigator.clipboard.writeText(recoveryCodes.join("\n"))}>Copy recovery codes</Button>
@@ -333,7 +362,7 @@ const Admin = () => {
           </section>
         )}
 
-        {stage === "error" && <section className="rounded-2xl border border-destructive/40 bg-card p-6">Admin security setup needs attention. Please try again or sign out and sign back in.</section>}
+        {stage === "error" && <section className="rounded-2xl border border-destructive/40 bg-card p-6"><p>Admin security setup needs attention. Please try again or sign out and sign back in.</p><Button className="mt-4" variant="outline" onClick={signOut}>Sign out</Button></section>}
         <footer className="mt-10 flex items-center justify-between text-xs text-muted-foreground"><span>Private ByteKenji staff tools</span><Link to="/privacy-policy" className="underline">Privacy policy</Link></footer>
       </div>
     </main>

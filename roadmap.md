@@ -11,3 +11,8 @@
 - Done: landscape-default and portrait certificate layouts, new logo palette, shared QR records, public fields and admin booking removal.
 - Done: 15 automated tests, both PDF orientations, shared-code database check, public verification and anonymous status-change denial.
 - Pending: signed-in staff/admin creation and status-control checks; temporary account MFA enrollment was rejected by the authentication service.
+
+# Admin MFA protection
+- Done: recheck authenticator access after session changes; security-check failures keep tools locked.
+- Done: five MFA gate tests and mobile preview checks for password-only, enrollment and failed-check states.
+- Pending: owner verifies a real authenticator enrollment/sign-in; simulated checks do not validate real authenticator codes.
