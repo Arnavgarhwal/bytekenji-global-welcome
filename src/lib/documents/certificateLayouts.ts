@@ -1,5 +1,5 @@
 import letterhead from '@/assets/certificate-letterhead.asset.json';
-import msme from '@/assets/certificate-msme.asset.json';
+import msme from '@/assets/certificate-msme-white.asset.json';
 import signature from '@/assets/certificate-signature-clean.asset.json';
 import stamp from '@/assets/certificate-stamp-clean.asset.json';
 
@@ -9,7 +9,9 @@ export const certificateHtml = (layout: CertificateLayout) => {
   const width = landscape ? 1123 : 794;
   const height = landscape ? 794 : 1123;
   return `<div data-document-orientation="${layout}" style="width:${width}px;height:${height}px;box-sizing:border-box;padding:28px;background:#fff;color:#151515;font-family:Arial,sans-serif;position:relative;overflow:hidden">
-  <div style="position:absolute;inset:28px;border:5px solid;border-image:linear-gradient(120deg,#8644da,#df235c,#fa8428,#efd344,#81af5b,#32bada) 1"></div>
+  <div style="position:absolute;inset:28px;border:5px solid #32bada;background:transparent"></div>
+  <div style="position:absolute;left:28px;right:28px;top:28px;height:5px;background:linear-gradient(90deg,#8644da,#df235c,#fa8428,#efd344,#81af5b)"></div>
+  <div style="position:absolute;left:28px;right:28px;bottom:28px;height:5px;background:linear-gradient(90deg,#32bada,#8644da,#df235c,#fa8428)"></div>
   <div style="position:absolute;inset:39px;border:1px solid #4b89ed"></div>
   <div style="position:absolute;right:0;top:0;width:175px;height:120px;background:linear-gradient(135deg,#efd344,#81af5b);clip-path:polygon(0 0,100% 0,100% 100%)"></div>
   <div style="position:absolute;bottom:0;left:0;width:175px;height:105px;background:#32bada;clip-path:polygon(0 0,100% 100%,0 100%)"></div>

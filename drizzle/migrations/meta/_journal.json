@@ -15,6 +15,20 @@
       "when": 1797857310095,
       "tag": "0001_shared_internship_verification",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797857605487,
+      "tag": "0002_optimize_internship_access_policies",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797857656383,
+      "tag": "0003_allow_shared_document_qr",
+      "breakpoints": true
     }
   ]
 }

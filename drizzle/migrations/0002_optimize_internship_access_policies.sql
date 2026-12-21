@@ -1,0 +1,3 @@
+ALTER POLICY "Verified staff read internships" ON public.internship_records USING ((select public.has_staff_access((select auth.uid()))) AND (select public.has_mfa_admin_access()));
+ALTER POLICY "Verified staff create internships" ON public.internship_records WITH CHECK ((select public.has_staff_access((select auth.uid()))) AND (select public.has_mfa_admin_access()) AND created_by=(select auth.uid()) AND internship_status='in_progress');
+ALTER POLICY "Verified admins change internships" ON public.internship_records USING ((select public.has_role((select auth.uid()),'admin')) AND (select public.has_mfa_admin_access())) WITH CHECK ((select public.has_role((select auth.uid()),'admin')) AND (select public.has_mfa_admin_access()));

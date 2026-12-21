@@ -1,0 +1,2 @@
+ALTER TABLE public.internship_documents DROP CONSTRAINT internship_documents_verification_code_key;
+CREATE INDEX internship_documents_verification_lookup_idx ON public.internship_documents(verification_code);
