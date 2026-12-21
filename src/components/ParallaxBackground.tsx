@@ -1,4 +1,4 @@
-import { useRef, useEffect, useState, ReactNode } from "react";
+import { useRef, ReactNode } from "react";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 
 interface ParallaxLayerProps {
@@ -143,44 +143,13 @@ export const ParallaxBackground = ({
 };
 
 // Floating particles effect
-export const FloatingParticles = ({ count = 8, className = "" }: { count?: number; className?: string }) => {
-  const [particles, setParticles] = useState<Array<{ id: number; x: number; y: number; size: number; delay: number }>>([]);
-
-  useEffect(() => {
-    const newParticles = Array.from({ length: count }, (_, i) => ({
-      id: i,
-      x: Math.random() * 100,
-      y: Math.random() * 100,
-      size: Math.random() * 4 + 2,
-      delay: Math.random() * 5,
-    }));
-    setParticles(newParticles);
-  }, [count]);
-
-  return (
-    <div className={`absolute inset-0 overflow-hidden pointer-events-none ${className}`}>
-      {particles.map((particle) => (
-        <motion.div
-          key={particle.id}
-          className="absolute rounded-full bg-primary/30"
-          style={{
-            left: `${particle.x}%`,
-            top: `${particle.y}%`,
-            width: particle.size,
-            height: particle.size,
-          }}
-          animate={{
-            y: [-20, 20, -20],
-            opacity: [0.3, 0.8, 0.3],
-          }}
-          transition={{
-            duration: 4 + Math.random() * 2,
-            repeat: Infinity,
-            delay: particle.delay,
-            ease: "easeInOut",
-          }}
-        />
-      ))}
-    </div>
-  );
-};
+export const FloatingParticles = ({ count = 8, className = "" }: { count?: number; className?: string }) => (
+  <div aria-hidden="true" className={`absolute inset-0 overflow-hidden pointer-events-none ${className}`}>
+    {Array.from({ length: Math.min(count, 12) }, (_, i) => (
+      <div key={i} className="absolute rounded-full bg-primary/30" style={{
+        left: `${(i * 37 + 13) % 100}%`, top: `${(i * 29 + 17) % 100}%`,
+        width: 2 + i % 4, height: 2 + i % 4,
+      }} />
+    ))}
+  </div>
+);

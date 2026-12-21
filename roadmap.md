@@ -24,6 +24,6 @@
 - Pending: real owner MFA sign-in and signed-in document lifecycle checks; no owner credentials available.
 
 # Performance and recommendation template
-- Done: replaced continuous star drawing with static stars, removed homepage 3D scroll layers and artificial scroll delay; desktop and phone navigation passed.
+- Done: replaced continuous star drawing with static stars, removed homepage 3D scroll layers and artificial scroll delay, and stopped perpetual shared particle animation on other pages; desktop and phone navigation passed.
 - Done: supplied recommendation letter is the built-in default; one-page A4 sample generated and visually inspected without overlap or clipping; 39 tests passed.
 - Pending: compare published-site visitor performance after publishing; only 3–4 existing readings per metric, insufficient for a reliable speed comparison.
