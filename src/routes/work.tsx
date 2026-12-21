@@ -7,10 +7,6 @@ import { Footer } from "@/components/Footer";
 import { ChatBot } from "@/components/ChatBot";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/lib/router-compat";
-import { VideoTestimonials } from "@/components/VideoTestimonials";
-import sudarshanNikamAsset from "@/assets/sudarshan-nikam.png.asset.json";
-const sudarshanNikam = sudarshanNikamAsset.url;
-
 // Animation variants
 const fadeInUp = {
   hidden: { opacity: 0, y: 40 },
@@ -58,20 +54,10 @@ const AnimatedSection = ({ children, className = "" }: { children: React.ReactNo
   );
 };
 
-import { projects, getFeaturedProjects } from "@/data/projects";
+import { projects } from "@/data/projects";
 
 // Categories for filter
 const categories = ["All", "Web App", "Website", "Web Design", "UI/UX Design", "Brand Identity", "App Development"];
-
-// Testimonials
-const testimonials = [
-  {
-    quote: "ByteKenji brought our creative vision to life with exceptional quality and professionalism. Their understanding of storytelling and digital craft is truly outstanding.",
-    author: "Sudarshan Mohan Nikam",
-    role: "CEO & Founder, Linecraft Studios",
-    image: sudarshanNikam,
-  },
-];
 
 const Work = () => {
   const heroRef = useRef(null);
@@ -293,52 +279,6 @@ const Work = () => {
           </motion.div>
         </div>
       </AnimatedSection>
-
-      {/* Testimonials Section - Floating Infinite Carousel */}
-      <AnimatedSection className="py-32 relative bg-secondary/20 overflow-hidden">
-        <div className="absolute top-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-primary/30 to-transparent" />
-        
-        <div className="container mx-auto px-6 mb-16">
-          <div className="text-center max-w-3xl mx-auto">
-            <SectionBadge>Testimonials</SectionBadge>
-            <motion.h2 variants={fadeInUp} className="font-display text-4xl md:text-5xl font-bold mb-6">
-              What Our Clients Say
-            </motion.h2>
-            <motion.p variants={fadeInUp} className="text-muted-foreground text-lg">
-              Don't just take our word for it — hear from some of our amazing clients.
-            </motion.p>
-          </div>
-        </div>
-
-        {/* Single Testimonial Card */}
-        <div className="container mx-auto px-6">
-          <div className="max-w-2xl mx-auto">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              whileHover={{ scale: 1.02, y: -5 }}
-              className="bg-card/60 backdrop-blur-sm border border-border/50 rounded-2xl p-8 hover:border-primary/30 transition-all group"
-            >
-              <div className="flex items-center gap-5 mb-6">
-                <img 
-                  src={testimonials[0]?.image} 
-                  alt={testimonials[0]?.author}
-                  className="w-16 h-16 rounded-full object-cover ring-2 ring-primary/20 group-hover:ring-primary/50 transition-all"
-                />
-                <div>
-                  <div className="font-semibold text-lg text-foreground">{testimonials[0]?.author}</div>
-                  <div className="text-sm text-muted-foreground">{testimonials[0]?.role}</div>
-                </div>
-              </div>
-              <p className="text-muted-foreground text-base leading-relaxed">"{testimonials[0]?.quote}"</p>
-            </motion.div>
-          </div>
-        </div>
-      </AnimatedSection>
-
-      {/* Video Testimonials Gallery */}
-      <VideoTestimonials />
 
       {/* CTA Section */}
       <AnimatedSection className="py-32 relative">

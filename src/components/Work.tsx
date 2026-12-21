@@ -37,6 +37,7 @@ export const Work = () => {
   };
 
   useEffect(() => {
+    if (carouselProjects.length === 0) return;
     const interval = setInterval(() => {
       if (!isAnimating) {
         handleNext();
@@ -72,6 +73,8 @@ export const Work = () => {
       filter: isActive ? 'none' : `blur(${absOffset * 1.5}px)`,
     };
   };
+
+  if (carouselProjects.length === 0) return null;
 
   return (
     <section id="work" className="py-32 relative bg-secondary/30 overflow-hidden">
