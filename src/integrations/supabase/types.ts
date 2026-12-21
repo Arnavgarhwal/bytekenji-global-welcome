@@ -14,6 +14,28 @@ export type Database = {
   }
   public: {
     Tables: {
+      admin_sign_in_limits: {
+        Row: {
+          attempts: number
+          email_hash: string
+          locked_until: string | null
+          window_started_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          attempts?: number
+          email_hash: string
+          locked_until?: string | null
+          window_started_at?: string
+        }
+        Update: {
+          attempts?: number
+          email_hash?: string
+          locked_until?: string | null
+          window_started_at?: string
+        }
+        Relationships: []
+      }
       contact_submissions: {
         Row: {
           created_at: string
@@ -383,6 +405,13 @@ export type Database = {
       replace_my_mfa_recovery_codes: {
         Args: { p_code_hashes: string[] }
         Returns: number
+      }
+      reserve_admin_sign_in: {
+        Args: { p_email_hash: string }
+        Returns: {
+          allowed: boolean
+          retry_after: number
+        }[]
       }
       set_internship_status: {
         Args: { p_id: string; p_status: string }

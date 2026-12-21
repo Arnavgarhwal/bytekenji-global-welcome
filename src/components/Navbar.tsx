@@ -91,7 +91,11 @@ export const Navbar = () => {
 
           {/* Mobile Menu Toggle */}
           <button
-            className="md:hidden text-foreground"
+            type="button"
+            aria-label={isOpen ? "Close navigation" : "Open navigation"}
+            aria-expanded={isOpen}
+            aria-controls="mobile-navigation"
+            className="md:hidden grid h-11 w-11 place-items-center rounded-lg text-foreground focus-visible:outline-2 focus-visible:outline-ring"
             onClick={() => setIsOpen(!isOpen)}
           >
             {isOpen ? <X size={24} /> : <Menu size={24} />}
@@ -100,7 +104,7 @@ export const Navbar = () => {
 
         {/* Mobile Nav */}
         {isOpen && (
-          <div className="md:hidden py-6 border-t border-border/50 animate-fade-up">
+          <div id="mobile-navigation" className="md:hidden py-6 border-t border-border/50 animate-fade-up">
             <div className="flex flex-col gap-4">
               {navLinks.map((link) => (
                 link.isHash ? (

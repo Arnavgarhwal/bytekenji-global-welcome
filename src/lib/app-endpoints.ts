@@ -1,5 +1,5 @@
 /** Retain the source invocation shape while using same-deployment HTTP routes. */
-export async function invokeAppFunction(name: "discord-notify" | "request-password-reset", options: { body: unknown }) {
+export async function invokeAppFunction(name: "discord-notify" | "request-password-reset" | "admin-sign-in", options: { body: unknown }) {
   try {
     const response = await fetch(`/api/public/${name}`, {
       method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(options.body),

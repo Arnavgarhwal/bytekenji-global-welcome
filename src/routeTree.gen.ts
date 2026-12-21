@@ -25,6 +25,7 @@ import { Route as WorkRouteImport } from './routes/work'
 import { Route as BlogSlugRouteImport } from './routes/blog_.$slug'
 import { Route as VerifyCodeRouteImport } from './routes/verify_.$code'
 import { Route as WorkIdRouteImport } from './routes/work_.$id'
+import { Route as ApiPublicAdminSignInRouteImport } from './routes/api/public/admin-sign-in'
 import { Route as ApiPublicChatRouteImport } from './routes/api/public/chat'
 import { Route as ApiPublicDiscordNotifyRouteImport } from './routes/api/public/discord-notify'
 import { Route as ApiPublicRequestPasswordResetRouteImport } from './routes/api/public/request-password-reset'
@@ -109,6 +110,11 @@ const WorkIdRoute = WorkIdRouteImport.update({
   path: '/work/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicAdminSignInRoute = ApiPublicAdminSignInRouteImport.update({
+  id: '/api/public/admin-sign-in',
+  path: '/api/public/admin-sign-in',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicChatRoute = ApiPublicChatRouteImport.update({
   id: '/api/public/chat',
   path: '/api/public/chat',
@@ -143,6 +149,7 @@ export interface FileRoutesByFullPath {
   '/blog/$slug': typeof BlogSlugRoute
   '/verify/$code': typeof VerifyCodeRoute
   '/work/$id': typeof WorkIdRoute
+  '/api/public/admin-sign-in': typeof ApiPublicAdminSignInRoute
   '/api/public/chat': typeof ApiPublicChatRoute
   '/api/public/discord-notify': typeof ApiPublicDiscordNotifyRoute
   '/api/public/request-password-reset': typeof ApiPublicRequestPasswordResetRoute
@@ -164,6 +171,7 @@ export interface FileRoutesByTo {
   '/blog/$slug': typeof BlogSlugRoute
   '/verify/$code': typeof VerifyCodeRoute
   '/work/$id': typeof WorkIdRoute
+  '/api/public/admin-sign-in': typeof ApiPublicAdminSignInRoute
   '/api/public/chat': typeof ApiPublicChatRoute
   '/api/public/discord-notify': typeof ApiPublicDiscordNotifyRoute
   '/api/public/request-password-reset': typeof ApiPublicRequestPasswordResetRoute
@@ -186,6 +194,7 @@ export interface FileRoutesById {
   '/blog_/$slug': typeof BlogSlugRoute
   '/verify_/$code': typeof VerifyCodeRoute
   '/work_/$id': typeof WorkIdRoute
+  '/api/public/admin-sign-in': typeof ApiPublicAdminSignInRoute
   '/api/public/chat': typeof ApiPublicChatRoute
   '/api/public/discord-notify': typeof ApiPublicDiscordNotifyRoute
   '/api/public/request-password-reset': typeof ApiPublicRequestPasswordResetRoute
@@ -209,6 +218,7 @@ export interface FileRouteTypes {
     | '/blog/$slug'
     | '/verify/$code'
     | '/work/$id'
+    | '/api/public/admin-sign-in'
     | '/api/public/chat'
     | '/api/public/discord-notify'
     | '/api/public/request-password-reset'
@@ -230,6 +240,7 @@ export interface FileRouteTypes {
     | '/blog/$slug'
     | '/verify/$code'
     | '/work/$id'
+    | '/api/public/admin-sign-in'
     | '/api/public/chat'
     | '/api/public/discord-notify'
     | '/api/public/request-password-reset'
@@ -251,6 +262,7 @@ export interface FileRouteTypes {
     | '/blog_/$slug'
     | '/verify_/$code'
     | '/work_/$id'
+    | '/api/public/admin-sign-in'
     | '/api/public/chat'
     | '/api/public/discord-notify'
     | '/api/public/request-password-reset'
@@ -273,6 +285,7 @@ export interface RootRouteChildren {
   BlogSlugRoute: typeof BlogSlugRoute
   VerifyCodeRoute: typeof VerifyCodeRoute
   WorkIdRoute: typeof WorkIdRoute
+  ApiPublicAdminSignInRoute: typeof ApiPublicAdminSignInRoute
   ApiPublicChatRoute: typeof ApiPublicChatRoute
   ApiPublicDiscordNotifyRoute: typeof ApiPublicDiscordNotifyRoute
   ApiPublicRequestPasswordResetRoute: typeof ApiPublicRequestPasswordResetRoute
@@ -392,6 +405,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/admin-sign-in': {
+      id: '/api/public/admin-sign-in'
+      path: '/api/public/admin-sign-in'
+      fullPath: '/api/public/admin-sign-in'
+      preLoaderRoute: typeof ApiPublicAdminSignInRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/chat': {
       id: '/api/public/chat'
       path: '/api/public/chat'
@@ -433,6 +453,7 @@ const rootRouteChildren: RootRouteChildren = {
   BlogSlugRoute: BlogSlugRoute,
   VerifyCodeRoute: VerifyCodeRoute,
   WorkIdRoute: WorkIdRoute,
+  ApiPublicAdminSignInRoute: ApiPublicAdminSignInRoute,
   ApiPublicChatRoute: ApiPublicChatRoute,
   ApiPublicDiscordNotifyRoute: ApiPublicDiscordNotifyRoute,
   ApiPublicRequestPasswordResetRoute: ApiPublicRequestPasswordResetRoute,

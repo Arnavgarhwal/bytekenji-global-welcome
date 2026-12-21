@@ -16,3 +16,9 @@
 - Done: recheck authenticator access after session changes; security-check failures keep tools locked.
 - Done: five MFA gate tests and mobile preview checks for password-only, enrollment and failed-check states.
 - Pending: owner verifies a real authenticator enrollment/sign-in; simulated checks do not validate real authenticator codes.
+
+# Security review and approved safeguards
+- Done: restricted staff role lookups, stopped revoked-document disclosure, validated chat roles, and made reset acknowledgements private.
+- Done: custom admin sign-in limit of five attempts and a fifteen-minute cooldown; direct auth requests may bypass it. Verified failures, reload persistence, email normalization and expiry.
+- Done: sixteen pages checked on desktop and mobile, mobile navigation fixed, all seven findings resolved or assessed; no known production dependency vulnerabilities.
+- Pending: real owner MFA sign-in and signed-in document lifecycle checks; no owner credentials available.

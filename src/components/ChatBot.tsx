@@ -265,7 +265,7 @@ const ChatBotContent = () => {
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ messages: userMessages }),
+      body: JSON.stringify({ messages: userMessages.filter((message) => message.role === "user") }),
     });
 
     if (!resp.ok || !resp.body) {

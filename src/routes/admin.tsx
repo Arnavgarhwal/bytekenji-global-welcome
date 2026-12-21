@@ -38,6 +38,7 @@ const Admin = () => {
   const [recoveryCodes, setRecoveryCodes] = useState<string[]>([]);
   const [recoveryAccepted, setRecoveryAccepted] = useState(false);
   const [refreshKey, setRefreshKey] = useState(0);
+  const [signingIn, setSigningIn] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -165,9 +166,20 @@ const Admin = () => {
 
   const handleSignIn = async (event: FormEvent) => {
     event.preventDefault();
+    if (signingIn) return;
     setErrorMessage("");
-    const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
-    if (error) setErrorMessage("We couldn't sign you in with those details.");
+    setSigningIn(true);
+    try {
+      const { data, error } = await invokeAppFunction("admin-sign-in", { body: { email: email.trim(), password } });
+      if (error) { setErrorMessage(error.message); return; }
+      if (!data?.session?.access_token || !data.session.refresh_token) {
+        setErrorMessage("Could not finish sign-in. Please try again.");
+        return;
+      }
+      const { error: sessionError } = await supabase.auth.setSession(data.session);
+      if (sessionError) setErrorMessage("Could not finish sign-in. Please try again.");
+      else setPassword("");
+    } finally { setSigningIn(false); }
   };
 
   const beginTotpSetup = async () => {
@@ -285,7 +297,7 @@ const Admin = () => {
                   <Input id="admin-email" type="email" autoComplete="username" required value={email} onChange={(event) => setEmail(event.target.value)} />
                   <label className="block text-sm font-medium" htmlFor="admin-password">Password</label>
                   <Input id="admin-password" type="password" autoComplete="current-password" required value={password} onChange={(event) => setPassword(event.target.value)} />
-                  <Button type="submit" className="w-full">Sign in <ArrowRight className="ml-2 h-4 w-4" /></Button>
+                  <Button type="submit" className="w-full" disabled={signingIn}>{signingIn ? "Signing in…" : "Sign in"} <ArrowRight className="ml-2 h-4 w-4" /></Button>
                 </form>
                 <p className="mt-4 text-xs text-muted-foreground">After your password, you'll be asked for the code from Google Authenticator.</p>
                 <button type="button" className="mt-4 text-sm text-primary underline" onClick={() => { setErrorMessage(""); setPasswordLinkSent(false); setPasswordMode(true); }}>Reset your password</button>

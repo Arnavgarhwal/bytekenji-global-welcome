@@ -1,0 +1,20 @@
+CREATE OR REPLACE FUNCTION public.has_role(_user_id uuid, _role public.app_role) RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path=public,pg_temp AS $$ SELECT (_user_id=auth.uid() OR auth.role()='service_role') AND exists(SELECT 1 FROM public.user_roles WHERE user_id=_user_id AND role=_role) $$;
+CREATE OR REPLACE FUNCTION public.has_staff_access(_user_id uuid) RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path=public,pg_temp AS $$ SELECT (_user_id=auth.uid() OR auth.role()='service_role') AND exists(SELECT 1 FROM public.user_roles WHERE user_id=_user_id) $$;
+CREATE OR REPLACE FUNCTION public.verify_internship(p_code text) RETURNS TABLE(recipient_name text, internship_field text, branch text, stream_program text, institute text, tenure text, start_date text, end_date text, internship_status text) LANGUAGE sql STABLE SECURITY DEFINER SET search_path=public,pg_temp AS $$ SELECT r.recipient_name,r.internship_field,r.branch,r.stream_program,r.institute,r.tenure,r.start_date,r.end_date,r.internship_status FROM public.internship_records r WHERE char_length(coalesce(p_code,'')) BETWEEN 16 AND 40 AND r.verification_code=upper(btrim(p_code)) AND EXISTS(SELECT 1 FROM public.internship_documents d WHERE d.internship_id=r.id AND d.consent_confirmed AND d.status='issued') $$;
+CREATE OR REPLACE FUNCTION public.verify_certificate(p_code text) RETURNS TABLE(recipient_name text, reference_no text, internship_field text, tenure text, status text) LANGUAGE sql STABLE SECURITY DEFINER SET search_path=public,pg_temp AS $$ SELECT d.recipient_name,d.reference_no,d.form_data->>'internship_field',d.form_data->>'tenure',d.status::text FROM public.internship_documents d WHERE d.doc_type='completion_certificate' AND char_length(coalesce(p_code,'')) BETWEEN 16 AND 40 AND d.verification_code=upper(btrim(p_code)) AND d.status='issued' AND d.consent_confirmed $$;
+CREATE TABLE public.admin_sign_in_limits (email_hash text PRIMARY KEY CHECK(email_hash ~ '^[a-f0-9]{64}$'), attempts integer NOT NULL DEFAULT 0 CHECK(attempts BETWEEN 0 AND 5), window_started_at timestamptz NOT NULL DEFAULT now(), locked_until timestamptz);
+GRANT ALL ON public.admin_sign_in_limits TO service_role;
+REVOKE ALL ON public.admin_sign_in_limits FROM anon,authenticated;
+ALTER TABLE public.admin_sign_in_limits ENABLE ROW LEVEL SECURITY;
+CREATE OR REPLACE FUNCTION public.reserve_admin_sign_in(p_email_hash text) RETURNS TABLE(allowed boolean,retry_after integer) LANGUAGE plpgsql SECURITY DEFINER SET search_path=public,pg_temp AS $$ DECLARE r public.admin_sign_in_limits%ROWTYPE; BEGIN
+ IF auth.role() IS DISTINCT FROM 'service_role' THEN RAISE EXCEPTION 'Server access required'; END IF;
+ IF p_email_hash IS NULL OR p_email_hash !~ '^[a-f0-9]{64}$' THEN RAISE EXCEPTION 'Invalid attempt key'; END IF;
+ INSERT INTO public.admin_sign_in_limits(email_hash) VALUES(p_email_hash) ON CONFLICT DO NOTHING;
+ SELECT * INTO r FROM public.admin_sign_in_limits WHERE email_hash=p_email_hash FOR UPDATE;
+ IF r.locked_until>now() THEN RETURN QUERY SELECT false,greatest(1,ceil(extract(epoch FROM (r.locked_until-now())))::integer); RETURN; END IF;
+ IF (r.locked_until IS NOT NULL AND r.locked_until<=now()) OR r.window_started_at<=now()-interval '15 minutes' THEN r.attempts:=0; r.window_started_at:=now(); END IF;
+ r.attempts:=r.attempts+1;
+ UPDATE public.admin_sign_in_limits SET attempts=r.attempts,window_started_at=r.window_started_at,locked_until=CASE WHEN r.attempts>=5 THEN now()+interval '15 minutes' ELSE NULL END WHERE email_hash=p_email_hash;
+ RETURN QUERY SELECT true,0; END; $$;
+REVOKE ALL ON FUNCTION public.reserve_admin_sign_in(text) FROM public,anon,authenticated;
+GRANT EXECUTE ON FUNCTION public.reserve_admin_sign_in(text) TO service_role;

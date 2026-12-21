@@ -29,6 +29,13 @@
       "when": 1797857656383,
       "tag": "0003_allow_shared_document_qr",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797861731333,
+      "tag": "0004_harden_verification_and_admin_sign_in",
+      "breakpoints": true
     }
   ]
 }
