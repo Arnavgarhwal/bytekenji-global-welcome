@@ -303,16 +303,7 @@ const About = () => {
           <div className="grid lg:grid-cols-2 gap-8">
             {/* Left Column */}
             <motion.div variants={fadeInUp} className="space-y-8">
-              {/* Large Portrait Image */}
-              <div className="relative aspect-[3/4] rounded-2xl overflow-hidden">
-                <img
-
-                  alt="Team member working"
-                  className="w-full h-full object-cover" src="/__l5e/assets-v1/76b17b6d-394d-4d7c-9fa4-fb46d1e5791c/963401e5-8085-4dd6-bce1-a5d8f0563353.png" />
-                
-              </div>
-              
-              {/* Text below portrait */}
+              {/* Story text */}
               <motion.p
                 variants={fadeInUp}
                 className="font-display text-2xl md:text-3xl leading-relaxed">
