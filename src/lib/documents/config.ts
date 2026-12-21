@@ -1,3 +1,4 @@
+import { RECOMMENDATION_HTML } from "./recommendationLayout";
 import { certificateHtml } from "./certificateLayouts";
 import type { SystemValues, TemplateField } from "./templateParser";
 
@@ -30,15 +31,7 @@ const OFFER_HTML = page(`${letterhead("Internship Offer Letter")}
 
 const CERTIFICATE_HTML = certificateHtml("landscape");
 
-const LOR_HTML = page(`${letterhead("Letter of Recommendation")}
-<p><strong>To whom it may concern,</strong></p>
-<p>It is my pleasure to recommend <strong>{{recipient_name}}</strong>, who worked with ByteKenji as <strong>{{position}}</strong> from <strong>{{start_date}}</strong> to <strong>{{end_date}}</strong>.</p>
-<p>{{achievements}}</p>
-<p>Throughout this time {{recipient_name}} showed commitment, curiosity and a professional attitude. I recommend them without reservation for any opportunity they choose to pursue.</p>
-<div style="margin-top:48px">Sincerely,
-  <div style="margin:10px 0 6px;min-height:20px">{{signature}}</div>
-  <strong>{{recommender_name}}</strong><br /><span style="color:#475569">{{recommender_title}}, ByteKenji</span>
-</div>`);
+const LOR_HTML = RECOMMENDATION_HTML;
 
 const internshipCore: TemplateField[] = [
   field("recipient_name", "Student Name"),
@@ -74,11 +67,10 @@ export const DOC_TYPES: Record<DocType, DocTypeConfig> = {
       field("position", "Role"),
       field("start_date", "Start date", "date"),
       field("end_date", "End date", "date"),
-      field("achievements", "Achievements", "textarea"),
-      field("recommender_name", "Recommender name"),
-      field("recommender_title", "Recommender title"),
+      field("tenure", "Duration (for example, 6-week)"),
+      field("projects_tasks", "Projects / tasks", "textarea"),
+      field("skills_technologies", "Skills / technologies", "textarea"),
       field("issue_date", "Issue date", "date"),
-      field("signature", "Signature", "image", false),
     ],
     defaultHtml: LOR_HTML,
   },

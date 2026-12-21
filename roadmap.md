@@ -22,3 +22,8 @@
 - Done: custom admin sign-in limit of five attempts and a fifteen-minute cooldown; direct auth requests may bypass it. Verified failures, reload persistence, email normalization and expiry.
 - Done: sixteen pages checked on desktop and mobile, mobile navigation fixed, all seven findings resolved or assessed; no known production dependency vulnerabilities.
 - Pending: real owner MFA sign-in and signed-in document lifecycle checks; no owner credentials available.
+
+# Performance and recommendation template
+- Done: replaced continuous star drawing with static stars, removed homepage 3D scroll layers and artificial scroll delay; desktop and phone navigation passed.
+- Done: supplied recommendation letter is the built-in default; one-page A4 sample generated and visually inspected without overlap or clipping; 39 tests passed.
+- Pending: compare published-site visitor performance after publishing; only 3–4 existing readings per metric, insufficient for a reliable speed comparison.

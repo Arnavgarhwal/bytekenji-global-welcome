@@ -18,7 +18,6 @@ import { AppointmentBooking } from "@/components/AppointmentBooking";
 import { StarField } from "@/components/StarField";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { ScrollToTop } from "@/components/ScrollToTop";
-import { useSmoothScroll } from "@/hooks/use-smooth-scroll";
 import { detectClientLanguage } from "@/i18n";
 import { supabase } from "@/integrations/supabase/client";
 import { isPasswordRecoveryCallback } from "@/lib/password-recovery";
@@ -108,6 +107,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" },
     ],
   }),
@@ -135,7 +136,6 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const router = useRouter();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
-  useSmoothScroll();
   useEffect(() => { detectClientLanguage(); }, []);
   useEffect(() => {
     // Older emails may fall back to the site's homepage. Keep their callback intact
@@ -162,7 +162,7 @@ function RootComponent() {
       <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
         <TooltipProvider>
           <Toaster /><Sonner />
-          <StarField />
+          {!/^\/(?:admin|verify)(?:\/|$)/.test(pathname) && <StarField />}
           <div className="relative" style={{ zIndex: 2 }}>
             <ScrollProgress /><ScrollToTop />
             <Outlet />
