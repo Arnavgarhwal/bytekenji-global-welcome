@@ -65,7 +65,7 @@ export const SocialProofWidget = () => {
           <div className="bg-card/95 backdrop-blur-md border border-border/50 rounded-xl p-4 shadow-xl shadow-black/20">
             <div className="flex items-start gap-3">
               {/* Icon */}
-              <div className="flex-shrink-0 w-10 h-10 bg-gradient-to-br from-primary/20 to-accent/20 rounded-full flex items-center justify-center">
+              <div className="shrink-0 w-10 h-10 bg-linear-to-br from-primary/20 to-accent/20 rounded-full flex items-center justify-center">
                 <Eye className="w-5 h-5 text-primary" />
               </div>
               

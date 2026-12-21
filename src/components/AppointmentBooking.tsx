@@ -176,7 +176,7 @@ const CircularClockPicker = ({
       <Button
         onClick={onDone}
         size="sm"
-        className="bg-gradient-to-r from-primary to-accent hover:opacity-90 text-sm px-6"
+        className="bg-linear-to-r from-primary to-accent hover:opacity-90 text-sm px-6"
       >
         Confirm Time
       </Button>
@@ -273,22 +273,22 @@ export const AppointmentBooking = () => {
 
   const validateStep2 = () => {
     const errs: Record<string, string> = {};
-    if (!formData.date) errs.date = "Please select a date";
+    if (!formData.date) errs["date"] = "Please select a date";
     setErrors(errs);
     return Object.keys(errs).length === 0;
   };
 
   const validateStep3 = () => {
     const errs: Record<string, string> = {};
-    if (!formData.name.trim()) errs.name = "Name is required";
-    else if (formData.name.trim().length < 2) errs.name = "Name must be at least 2 characters";
-    else if (formData.name.trim().length > 100) errs.name = "Name must be under 100 characters";
+    if (!formData.name.trim()) errs["name"] = "Name is required";
+    else if (formData.name.trim().length < 2) errs["name"] = "Name must be at least 2 characters";
+    else if (formData.name.trim().length > 100) errs["name"] = "Name must be under 100 characters";
 
-    if (!formData.email.trim()) errs.email = "Email is required";
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) errs.email = "Please enter a valid email address";
+    if (!formData.email.trim()) errs["email"] = "Email is required";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) errs["email"] = "Please enter a valid email address";
 
     if (formData.phone.trim() && !/^[+]?[\d\s()-]{7,20}$/.test(formData.phone.trim())) {
-      errs.phone = "Please enter a valid phone number";
+      errs["phone"] = "Please enter a valid phone number";
     }
 
     setErrors(errs);
@@ -330,15 +330,9 @@ export const AppointmentBooking = () => {
           },
         },
       });
-      if (error) console.error("Discord notification error:", error);
+      if (error) throw error;
       triggerConfetti();
       toast({ title: "🎉 Call Booked!", description: "We'll get back to you shortly to confirm." });
-    } catch (error) {
-      console.error("Error booking call:", error);
-      triggerConfetti();
-      toast({ title: "🎉 Booking Submitted", description: "We'll get back to you soon!" });
-    } finally {
-      setIsSubmitting(false);
       setIsOpen(false);
       setStep(1);
       setFormData({
@@ -352,6 +346,10 @@ export const AppointmentBooking = () => {
         period: "AM",
         timezone: "Asia/Kolkata",
       });
+    } catch {
+      toast({ title: "Could not submit the booking", description: "Your details are still here. Please try again.", variant: "destructive" });
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -388,9 +386,9 @@ export const AppointmentBooking = () => {
               whileHover={{ scale: 1.02, y: -2 }}
               whileTap={{ scale: 0.98 }}
             >
-              <div className={`absolute inset-0 bg-gradient-to-r ${type.color} opacity-0 group-hover:opacity-[0.07] transition-opacity duration-500`} />
+              <div className={`absolute inset-0 bg-linear-to-r ${type.color} opacity-0 group-hover:opacity-[0.07] transition-opacity duration-500`} />
               <div className="flex items-center gap-4 relative z-10">
-                <div className={`w-11 h-11 rounded-xl bg-gradient-to-br ${type.color} flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:rotate-3 transition-all duration-300`}>
+                <div className={`w-11 h-11 rounded-xl bg-linear-to-br ${type.color} flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:rotate-3 transition-all duration-300`}>
                   <Icon className="w-5 h-5 text-white" />
                 </div>
                 <div className="flex-1">
@@ -432,7 +430,7 @@ export const AppointmentBooking = () => {
         whileHover={{ scale: 1.01, y: -1 }}
       >
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary/20 to-accent/20 border border-primary/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+          <div className="w-10 h-10 rounded-xl bg-linear-to-br from-primary/20 to-accent/20 border border-primary/20 flex items-center justify-center group-hover:scale-110 transition-transform">
             <CalendarIcon className="w-5 h-5 text-primary" />
           </div>
           <div className="flex-1">
@@ -461,7 +459,7 @@ export const AppointmentBooking = () => {
         whileHover={{ scale: 1.01, y: -1 }}
       >
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500/20 to-pink-500/20 border border-purple-500/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+          <div className="w-10 h-10 rounded-xl bg-linear-to-br from-purple-500/20 to-pink-500/20 border border-purple-500/20 flex items-center justify-center group-hover:scale-110 transition-transform">
             <Clock className="w-5 h-5 text-purple-400" />
           </div>
           <div className="flex-1">
@@ -508,7 +506,7 @@ export const AppointmentBooking = () => {
         </Button>
         <Button
           onClick={() => { if (validateStep2()) setStep(3); }}
-          className="flex-1 bg-gradient-to-r from-primary to-accent hover:opacity-90"
+          className="flex-1 bg-linear-to-r from-primary to-accent hover:opacity-90"
           type="button"
         >
           Next
@@ -592,7 +590,7 @@ export const AppointmentBooking = () => {
         </Button>
         <Button
           onClick={handleSubmit}
-          className="flex-1 bg-gradient-to-r from-primary to-accent hover:opacity-90 shadow-[0_0_25px_hsl(var(--primary)/0.3)]"
+          className="flex-1 bg-linear-to-r from-primary to-accent hover:opacity-90 shadow-[0_0_25px_hsl(var(--primary)/0.3)]"
           disabled={!formData.name || !formData.email || isSubmitting}
           type="button"
         >
@@ -616,7 +614,7 @@ export const AppointmentBooking = () => {
       {/* Floating Book Button */}
       <motion.button
         onClick={() => setIsOpen(true)}
-        className="fixed bottom-32 right-6 z-[45] flex items-center gap-2 px-5 py-3 bg-gradient-to-r from-primary to-accent text-primary-foreground font-medium rounded-full shadow-lg shadow-primary/30"
+        className="fixed bottom-32 right-6 z-[45] flex items-center gap-2 px-5 py-3 bg-linear-to-r from-primary to-accent text-primary-foreground font-medium rounded-full shadow-lg shadow-primary/30"
         whileHover={{ scale: 1.05, boxShadow: "0 20px 40px rgba(var(--primary), 0.4)" }}
         whileTap={{ scale: 0.95 }}
         initial={{ opacity: 0, y: 20 }}
@@ -663,7 +661,7 @@ export const AppointmentBooking = () => {
               <div className="flex items-center justify-between p-5 border-b border-border/30">
                 <div className="flex items-center gap-3">
                   <motion.div
-                    className="w-9 h-9 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center"
+                    className="w-9 h-9 rounded-xl bg-linear-to-br from-primary to-accent flex items-center justify-center"
                     animate={{ rotate: [0, 5, -5, 0] }}
                     transition={{ duration: 4, repeat: Infinity }}
                   >
@@ -697,7 +695,7 @@ export const AppointmentBooking = () => {
                     >
                       {s <= step && (
                         <motion.div
-                          className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent"
+                          className="absolute inset-0 bg-linear-to-r from-transparent via-white/30 to-transparent"
                           animate={{ x: ["-100%", "200%"] }}
                           transition={{ duration: 2, repeat: Infinity, delay: s * 0.2 }}
                         />

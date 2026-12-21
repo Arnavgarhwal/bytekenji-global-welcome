@@ -37,7 +37,7 @@ export const Navbar = () => {
           {/* Logo with 3D effect */}
           <Link to="/" className="flex items-center gap-3 group perspective-1000">
             <img
-              src={byteKenjiLogo.url}
+              src="/favicon.png"
               alt="ByteKenji"
               className="w-11 h-11 rounded-xl object-contain bg-background p-1 shadow-[0_8px_30px_rgb(0,0,0,0.12)] transition-all duration-500 group-hover:scale-110 group-hover:shadow-[0_20px_40px_hsl(var(--primary)/0.4)]"
             />
@@ -60,8 +60,8 @@ export const Navbar = () => {
                   <span className="relative z-10 transition-transform duration-300 group-hover:-translate-y-0.5">
                     {t(`nav.${link.key}`)}
                   </span>
-                  <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-primary/0 to-accent/0 opacity-0 transition-all duration-300 group-hover:opacity-100 group-hover:from-primary/10 group-hover:to-accent/10 group-hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.1),0_4px_12px_rgba(0,0,0,0.1)] transform group-hover:scale-105" />
-                  <div className="absolute bottom-1 left-1/2 w-0 h-0.5 bg-gradient-to-r from-primary to-accent rounded-full transition-all duration-300 group-hover:w-3/4 group-hover:left-[12.5%]" />
+                  <div className="absolute inset-0 rounded-xl bg-linear-to-br from-primary/0 to-accent/0 opacity-0 transition-all duration-300 group-hover:opacity-100 group-hover:from-primary/10 group-hover:to-accent/10 group-hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.1),0_4px_12px_rgba(0,0,0,0.1)] transform group-hover:scale-105" />
+                  <div className="absolute bottom-1 left-1/2 w-0 h-0.5 bg-linear-to-r from-primary to-accent rounded-full transition-all duration-300 group-hover:w-3/4 group-hover:left-[12.5%]" />
                 </a>
               ) : (
                 <Link
@@ -73,8 +73,8 @@ export const Navbar = () => {
                   <span className="relative z-10 transition-transform duration-300 group-hover:-translate-y-0.5">
                     {t(`nav.${link.key}`)}
                   </span>
-                  <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-primary/0 to-accent/0 opacity-0 transition-all duration-300 group-hover:opacity-100 group-hover:from-primary/10 group-hover:to-accent/10 group-hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.1),0_4px_12px_rgba(0,0,0,0.1)] transform group-hover:scale-105" />
-                  <div className="absolute bottom-1 left-1/2 w-0 h-0.5 bg-gradient-to-r from-primary to-accent rounded-full transition-all duration-300 group-hover:w-3/4 group-hover:left-[12.5%]" />
+                  <div className="absolute inset-0 rounded-xl bg-linear-to-br from-primary/0 to-accent/0 opacity-0 transition-all duration-300 group-hover:opacity-100 group-hover:from-primary/10 group-hover:to-accent/10 group-hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.1),0_4px_12px_rgba(0,0,0,0.1)] transform group-hover:scale-105" />
+                  <div className="absolute bottom-1 left-1/2 w-0 h-0.5 bg-linear-to-r from-primary to-accent rounded-full transition-all duration-300 group-hover:w-3/4 group-hover:left-[12.5%]" />
                 </Link>
               )
             ))}

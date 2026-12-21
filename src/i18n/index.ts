@@ -17,10 +17,10 @@ const resources = {
 };
 
 i18n
-  .use(LanguageDetector)
   .use(initReactI18next)
   .init({
     resources,
+    lng: 'en',
     fallbackLng: 'en',
     interpolation: {
       escapeValue: false,
@@ -32,3 +32,11 @@ i18n
   });
 
 export default i18n;
+
+export function detectClientLanguage() {
+  const detector = new LanguageDetector();
+  detector.init({}, { order: ['localStorage', 'navigator'], caches: ['localStorage'] });
+  const detected = detector.detect();
+  const language = (Array.isArray(detected) ? detected[0] : detected) ?? 'en';
+  void i18n.changeLanguage(language);
+}

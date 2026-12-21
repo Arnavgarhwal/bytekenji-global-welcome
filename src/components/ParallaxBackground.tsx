@@ -116,15 +116,15 @@ export const ParallaxBackground = ({
     return (
       <div ref={containerRef} className={`absolute inset-0 overflow-hidden pointer-events-none ${className}`}>
         <motion.div
-          className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-accent/5"
+          className="absolute inset-0 bg-linear-to-br from-primary/5 via-transparent to-accent/5"
           style={{ scale }}
         />
         <motion.div
-          className="absolute top-0 left-0 right-0 h-1/2 bg-gradient-to-b from-primary/10 to-transparent"
+          className="absolute top-0 left-0 right-0 h-1/2 bg-linear-to-b from-primary/10 to-transparent"
           style={{ y: y2 }}
         />
         <motion.div
-          className="absolute bottom-0 left-0 right-0 h-1/2 bg-gradient-to-t from-accent/10 to-transparent"
+          className="absolute bottom-0 left-0 right-0 h-1/2 bg-linear-to-t from-accent/10 to-transparent"
           style={{ y: useTransform(y2, (v) => -v) }}
         />
       </div>

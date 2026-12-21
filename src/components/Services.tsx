@@ -70,7 +70,7 @@ export const Services = () => {
     <section id="services" className="py-32 relative overflow-hidden">
       <FloatingParticles count={8} />
 
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
+      <div className="absolute top-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-primary/50 to-transparent" />
 
       <div className="container mx-auto px-6 relative z-10">
         <ScrollReveal animation="slideUp" className="max-w-3xl mx-auto text-center mb-20">

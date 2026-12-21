@@ -21,7 +21,7 @@ export const VideoTestimonials = () => {
 
   return (
     <section className="py-32 relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-background via-secondary/20 to-background" />
+      <div className="absolute inset-0 bg-linear-to-b from-background via-secondary/20 to-background" />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[100px]" />
 
       <div className="container mx-auto px-6 relative z-10">
@@ -37,7 +37,7 @@ export const VideoTestimonials = () => {
             {t("testimonials.subtitle")}
           </span>
           <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
-            <span className="bg-gradient-to-r from-foreground via-primary to-foreground bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-foreground via-primary to-foreground bg-clip-text text-transparent">
               {t("testimonials.title")}
             </span>
           </h2>
@@ -68,7 +68,7 @@ export const VideoTestimonials = () => {
                 alt={videoTestimonial.name}
                 className="w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-card via-card/40 to-transparent" />
+              <div className="absolute inset-0 bg-linear-to-t from-card via-card/40 to-transparent" />
 
               {/* Play Button */}
               <div className="absolute inset-0 flex items-center justify-center">
@@ -92,7 +92,7 @@ export const VideoTestimonials = () => {
             {/* Content */}
             <div className="p-6">
               <div className="flex items-start gap-3 mb-4">
-                <Quote className="w-8 h-8 text-primary/40 flex-shrink-0 mt-1" />
+                <Quote className="w-8 h-8 text-primary/40 shrink-0 mt-1" />
                 <p className="text-muted-foreground text-sm md:text-base leading-relaxed">
                   "{videoTestimonial.quote}"
                 </p>

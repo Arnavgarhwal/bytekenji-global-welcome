@@ -51,7 +51,7 @@ export const Footer = () => {
           {/* Brand Column */}
           <div className="lg:col-span-2">
             <Link to="/" className="flex items-center gap-2 mb-6">
-              <img src={byteKenjiLogo.url} alt="ByteKenji" className="w-10 h-10 rounded-xl object-contain bg-background p-1" />
+              <img src="/favicon.png" alt="ByteKenji" className="w-10 h-10 rounded-xl object-contain bg-background p-1" />
               <span className="font-display font-bold text-xl">ByteKenji</span>
             </Link>
             <p className="text-muted-foreground mb-6 max-w-sm">

@@ -14,11 +14,11 @@ export const Contact = () => {
   return (
     <section id="contact" className="py-32 relative overflow-hidden">
       {/* Parallax Backgrounds */}
-      <div className="absolute inset-0 bg-gradient-to-b from-secondary/50 to-background" />
+      <div className="absolute inset-0 bg-linear-to-b from-secondary/50 to-background" />
       <ParallaxBackground variant="shapes" intensity={0.7} />
       <FloatingParticles count={10} />
       
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
+      <div className="absolute top-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-primary/50 to-transparent" />
       
       <div className="container mx-auto px-6 relative z-10">
         <div className="max-w-5xl mx-auto">
@@ -26,7 +26,7 @@ export const Contact = () => {
           <ScrollReveal animation="scale">
             <div className="relative rounded-3xl overflow-hidden">
               {/* Gradient Border Effect */}
-              <div className="absolute inset-0 bg-gradient-to-r from-primary via-accent to-primary p-px rounded-3xl">
+              <div className="absolute inset-0 bg-linear-to-r from-primary via-accent to-primary p-px rounded-3xl">
                 <div className="w-full h-full bg-card rounded-[23px]" />
               </div>
               

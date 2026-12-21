@@ -134,7 +134,7 @@ const Contact = () => {
       });
 
       if (error) {
-        console.error('Discord notification error:', error);
+        throw error;
       }
 
       triggerPigeon();
@@ -146,14 +146,7 @@ const Contact = () => {
 
       setFormData({ name: "", email: "", phone: "", subject: "", message: "" });
     } catch (error) {
-      console.error('Error submitting form:', error);
-      triggerPigeon();
-
-      toast({
-        title: "Message sent!",
-        description: "We'll get back to you as soon as possible.",
-      });
-      setFormData({ name: "", email: "", phone: "", subject: "", message: "" });
+      toast({ title: "Could not send your request", description: "Your details are still here. Please try again.", variant: "destructive" });
     } finally {
       setIsSubmitting(false);
     }
@@ -309,7 +302,7 @@ const Contact = () => {
               Get In Touch
             </motion.span>
             <h1 className="text-5xl md:text-7xl font-bold mb-6">
-              <span className="bg-gradient-to-r from-foreground via-primary to-foreground bg-clip-text text-transparent">
+              <span className="bg-linear-to-r from-foreground via-primary to-foreground bg-clip-text text-transparent">
                 Let's Talk
               </span>
             </h1>
@@ -350,7 +343,7 @@ const Contact = () => {
                       value={formData.name}
                       onChange={handleChange}
                       required
-                      className="w-full px-4 py-3 bg-background/60 border border-border/40 rounded-xl focus:outline-none focus:border-primary/50 transition-colors backdrop-blur-sm"
+                      className="w-full px-4 py-3 bg-background/60 border border-border/40 rounded-xl focus:outline-hidden focus:border-primary/50 transition-colors backdrop-blur-sm"
                       placeholder="John Doe"
                     />
                   </div>
@@ -368,7 +361,7 @@ const Contact = () => {
                       value={formData.email}
                       onChange={handleChange}
                       required
-                      className="w-full px-4 py-3 bg-background/60 border border-border/40 rounded-xl focus:outline-none focus:border-primary/50 transition-colors backdrop-blur-sm"
+                      className="w-full px-4 py-3 bg-background/60 border border-border/40 rounded-xl focus:outline-hidden focus:border-primary/50 transition-colors backdrop-blur-sm"
                       placeholder="john@example.com"
                     />
                 </div>
@@ -386,7 +379,7 @@ const Contact = () => {
                     name="phone"
                     value={formData.phone}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 bg-background/60 border border-border/40 rounded-xl focus:outline-none focus:border-primary/50 transition-colors backdrop-blur-sm"
+                    className="w-full px-4 py-3 bg-background/60 border border-border/40 rounded-xl focus:outline-hidden focus:border-primary/50 transition-colors backdrop-blur-sm"
                     placeholder="+91 98765 43210"
                   />
                 </div>
@@ -406,7 +399,7 @@ const Contact = () => {
                     value={formData.subject}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3 bg-background/60 border border-border/40 rounded-xl focus:outline-none focus:border-primary/50 transition-colors backdrop-blur-sm"
+                    className="w-full px-4 py-3 bg-background/60 border border-border/40 rounded-xl focus:outline-hidden focus:border-primary/50 transition-colors backdrop-blur-sm"
                     placeholder="Project Inquiry"
                   />
                 </div>
@@ -425,7 +418,7 @@ const Contact = () => {
                     onChange={handleChange}
                     required
                     rows={6}
-                    className="w-full px-4 py-3 bg-background/60 border border-border/40 rounded-xl focus:outline-none focus:border-primary/50 transition-colors backdrop-blur-sm resize-none"
+                    className="w-full px-4 py-3 bg-background/60 border border-border/40 rounded-xl focus:outline-hidden focus:border-primary/50 transition-colors backdrop-blur-sm resize-none"
                     placeholder="Tell us about your project..."
                   />
                 </div>
@@ -475,7 +468,7 @@ const Contact = () => {
                     viewport={{ once: true }}
                     transition={{ delay: index * 0.1 }}
                   >
-                    <div className="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center flex-shrink-0">
+                    <div className="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0">
                       <info.icon className="w-5 h-5 text-primary" />
                     </div>
                     <div>
@@ -507,7 +500,7 @@ const Contact = () => {
                 viewport={{ once: true }}
                 transition={{ delay: 0.3 }}
               >
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-primary/10" />
+                <div className="absolute inset-0 bg-linear-to-br from-primary/5 via-transparent to-primary/10" />
                 <div className="absolute inset-0 flex items-center justify-center">
                   <div className="text-center">
                     <MapPin className="w-12 h-12 text-primary mx-auto mb-4" />

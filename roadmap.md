@@ -1,6 +1,5 @@
 # Migration tasks
-- Restore website routes, design and bundled assets.
-- Recreate document schema, staff permissions and MFA.
-- Move forms, chat and password links to Lovable server routes.
-- Verify pages, forms, document tests and access boundaries.
-- Pending user exports, private document files, Discord secret, and published URL cutover.
+- Pending: existing application/user exports and private document PDFs from the original project.
+- Pending: imported-user email verification, password setup, MFA, document create/issue/download/delete and cross-user access checks.
+- Pending: AI credits; chat reached the gateway but returned a credit-required response.
+- Pending: publish and verify auth redirects, custom domains, and legacy certificate-link continuity.

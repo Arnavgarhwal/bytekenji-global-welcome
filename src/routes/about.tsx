@@ -182,19 +182,19 @@ const About = () => {
           style={{ y: layer4Y, rotate: rotate1 }}
           animate={{ y: [-20, 20, -20] }}
           transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-1/4 left-[10%] w-24 h-24 rounded-2xl bg-gradient-to-br from-primary/20 to-accent/20 border border-primary/30 backdrop-blur-sm" />
+          className="absolute top-1/4 left-[10%] w-24 h-24 rounded-2xl bg-linear-to-br from-primary/20 to-accent/20 border border-primary/30 backdrop-blur-sm" />
         
         <motion.div
           style={{ y: layer4Y, rotate: rotate2, scale: scale2 }}
           animate={{ y: [20, -20, 20] }}
           transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-1/3 right-[12%] w-20 h-20 rounded-xl bg-gradient-to-br from-accent/25 to-primary/25 border border-accent/30 backdrop-blur-sm" />
+          className="absolute top-1/3 right-[12%] w-20 h-20 rounded-xl bg-linear-to-br from-accent/25 to-primary/25 border border-accent/30 backdrop-blur-sm" />
         
         <motion.div
           style={{ y: layer5Y, rotate: rotate3 }}
           animate={{ y: [-15, 15, -15] }}
           transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute bottom-1/3 left-[18%] w-14 h-14 rounded-lg bg-gradient-to-br from-primary/20 to-accent/20 border border-primary/20 backdrop-blur-sm" />
+          className="absolute bottom-1/3 left-[18%] w-14 h-14 rounded-lg bg-linear-to-br from-primary/20 to-accent/20 border border-primary/20 backdrop-blur-sm" />
         
         
         {/* Additional parallax floating elements */}
@@ -214,13 +214,13 @@ const About = () => {
           style={{ y: layer2Y }}
           animate={{ y: [12, -12, 12] }}
           transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-[45%] left-[8%] w-10 h-10 rounded-lg bg-gradient-to-br from-primary/15 to-accent/15 border border-border/20 backdrop-blur-sm rotate-45" />
+          className="absolute top-[45%] left-[8%] w-10 h-10 rounded-lg bg-linear-to-br from-primary/15 to-accent/15 border border-border/20 backdrop-blur-sm rotate-45" />
         
         <motion.div
           style={{ y: layer4Y, rotate: rotate3 }}
           animate={{ y: [-18, 18, -18] }}
           transition={{ duration: 7.5, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute bottom-[40%] left-[30%] w-16 h-16 rounded-2xl border border-primary/20 bg-gradient-to-br from-transparent to-primary/5 backdrop-blur-sm" />
+          className="absolute bottom-[40%] left-[30%] w-16 h-16 rounded-2xl border border-primary/20 bg-linear-to-br from-transparent to-primary/5 backdrop-blur-sm" />
         
         <motion.div
           style={{ y: layer3Y }}
@@ -374,10 +374,10 @@ const About = () => {
               whileHover={{ scale: 1.02, y: -5 }}
               className="relative group">
               
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-accent/5 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity" />
+                <div className="absolute inset-0 bg-linear-to-br from-primary/5 to-accent/5 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity" />
                 <div className="relative bg-card/60 backdrop-blur-sm border border-border/50 rounded-2xl p-8 hover:border-primary/30 transition-all duration-300">
                   <div className="flex items-center gap-4 mb-4">
-                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center">
+                    <div className="w-12 h-12 rounded-xl bg-linear-to-br from-primary/20 to-accent/20 flex items-center justify-center">
                       <stat.icon className="w-6 h-6 text-primary" />
                     </div>
                     <span className="font-display text-3xl font-bold gradient-text">{stat.value}</span>
@@ -393,7 +393,7 @@ const About = () => {
 
       {/* Values Section */}
       <AnimatedSection className="py-32 relative bg-secondary/20">
-        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
+        <div className="absolute top-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-primary/30 to-transparent" />
         
         <div className="container mx-auto px-6">
           <div className="text-center max-w-3xl mx-auto mb-20">
@@ -418,7 +418,7 @@ const About = () => {
               className="bg-card/60 backdrop-blur-sm border border-border/50 rounded-2xl p-8 hover:border-primary/30 transition-all duration-300 group">
               
                 <div className="flex items-center gap-4 mb-4">
-                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <div className="w-12 h-12 rounded-xl bg-linear-to-br from-primary/20 to-accent/20 flex items-center justify-center group-hover:scale-110 transition-transform">
                     <value.icon className="w-6 h-6 text-primary" />
                   </div>
                   <h3 className="font-display text-xl font-semibold">{value.title}</h3>
@@ -456,7 +456,7 @@ const About = () => {
               <ul className="space-y-4">
                 {manualWork.map((item) =>
                 <li key={item} className="flex items-center gap-4 text-muted-foreground">
-                    <X className="w-5 h-5 text-destructive flex-shrink-0" />
+                    <X className="w-5 h-5 text-destructive shrink-0" />
                     <span>{item}</span>
                   </li>
                 )}
@@ -468,13 +468,13 @@ const About = () => {
               variants={fadeInUp}
               className="relative group">
               
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-accent/10 rounded-2xl blur-xl" />
+              <div className="absolute inset-0 bg-linear-to-br from-primary/10 to-accent/10 rounded-2xl blur-xl" />
               <div className="relative bg-card/60 border border-primary/30 rounded-2xl p-8">
                 <h3 className="font-display text-2xl font-semibold mb-8 gradient-text">ByteKenji Solutions</h3>
                 <ul className="space-y-4">
                   {byteKenjiSolutions.map((item) =>
                   <li key={item} className="flex items-center gap-4 text-foreground">
-                      <Check className="w-5 h-5 text-primary flex-shrink-0" />
+                      <Check className="w-5 h-5 text-primary shrink-0" />
                       <span>{item}</span>
                     </li>
                   )}
@@ -487,7 +487,7 @@ const About = () => {
 
       {/* Timeline Section */}
       <AnimatedSection className="py-32 relative bg-secondary/20">
-        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
+        <div className="absolute top-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-primary/30 to-transparent" />
         
         <div className="container mx-auto px-6">
           <div className="text-center max-w-3xl mx-auto mb-20">
@@ -503,7 +503,7 @@ const About = () => {
           {/* Timeline */}
           <motion.div variants={staggerContainer} className="max-w-4xl mx-auto relative">
             {/* Timeline Line */}
-            <div className="absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-primary/50 via-accent/50 to-primary/50 hidden md:block" />
+            <div className="absolute left-1/2 top-0 bottom-0 w-px bg-linear-to-b from-primary/50 via-accent/50 to-primary/50 hidden md:block" />
 
             {timeline.map((item, index) =>
             <motion.div
@@ -523,7 +523,7 @@ const About = () => {
                 </div>
 
                 {/* Center Dot */}
-                <div className="hidden md:flex items-center justify-center w-12 h-12 rounded-full bg-gradient-to-br from-primary to-accent z-10">
+                <div className="hidden md:flex items-center justify-center w-12 h-12 rounded-full bg-linear-to-br from-primary to-accent z-10">
                   <Calendar className="w-5 h-5 text-primary-foreground" />
                 </div>
 
@@ -536,7 +536,7 @@ const About = () => {
 
       {/* CTA Section */}
       <AnimatedSection className="py-32 relative">
-        <div className="absolute inset-0 bg-gradient-to-b from-secondary/50 to-background" />
+        <div className="absolute inset-0 bg-linear-to-b from-secondary/50 to-background" />
         
         <div className="container mx-auto px-6 relative z-10">
           <motion.div

@@ -18,7 +18,7 @@ import { StarField } from "@/components/StarField";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { useSmoothScroll } from "@/hooks/use-smooth-scroll";
-import "@/i18n";
+import { detectClientLanguage } from "@/i18n";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -131,6 +131,7 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   useSmoothScroll();
+  useEffect(() => { detectClientLanguage(); }, []);
 
   return (
     <QueryClientProvider client={queryClient}>

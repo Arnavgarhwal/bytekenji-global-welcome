@@ -1,3 +1,4 @@
+import { Submissions } from "./Submissions";
 import { useState } from "react";
 import { useSearchParams } from "@/lib/router-compat";
 import { useQuery } from "@tanstack/react-query";
@@ -171,7 +172,7 @@ export const AdminWorkspace = ({ userEmail, role, onSignOut, onRegenerateCodes }
           </div>
         </header>
         <main className="p-5">
-          {view === "dashboard" && <Dashboard onOpen={openView} />}
+          {view === "dashboard" && <><Dashboard onOpen={openView} />{isAdmin && <Submissions />}</>}
           {DOC_TYPE_ORDER.includes(view as DocType) && <DocumentGenerator key={view} docType={view as DocType} isAdmin={isAdmin} />}
           {view === "templates" && isAdmin && <TemplatesManager />}
         </main>

@@ -229,13 +229,13 @@ const Services = () => {
           style={{ y: layer4Y, rotate: rotate1 }}
           animate={{ y: [-20, 20, -20] }}
           transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-1/4 left-[10%] w-24 h-24 rounded-2xl bg-gradient-to-br from-primary/20 to-accent/20 border border-primary/30 backdrop-blur-sm"
+          className="absolute top-1/4 left-[10%] w-24 h-24 rounded-2xl bg-linear-to-br from-primary/20 to-accent/20 border border-primary/30 backdrop-blur-sm"
         />
         <motion.div 
           style={{ y: layer4Y, rotate: rotate2 }}
           animate={{ y: [20, -20, 20] }}
           transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-1/3 right-[12%] w-20 h-20 rounded-xl bg-gradient-to-br from-accent/25 to-primary/25 border border-accent/30 backdrop-blur-sm"
+          className="absolute top-1/3 right-[12%] w-20 h-20 rounded-xl bg-linear-to-br from-accent/25 to-primary/25 border border-accent/30 backdrop-blur-sm"
         />
         <motion.div 
           style={{ y: layer3Y }}
@@ -319,9 +319,9 @@ const Services = () => {
                 whileHover={{ scale: 1.02, y: -5 }}
                 className="group relative"
               >
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-accent/5 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity" />
+                <div className="absolute inset-0 bg-linear-to-br from-primary/5 to-accent/5 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity" />
                 <div className="relative bg-card/60 backdrop-blur-sm border border-border/50 rounded-2xl p-8 hover:border-primary/30 transition-all duration-300 h-full">
-                  <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                  <div className="w-14 h-14 rounded-xl bg-linear-to-br from-primary/20 to-accent/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                     <service.icon className="w-7 h-7 text-primary" />
                   </div>
                   <h3 className="font-display text-xl font-semibold mb-3">{service.title}</h3>
@@ -329,7 +329,7 @@ const Services = () => {
                   <ul className="space-y-2">
                     {service.features.map((feature) => (
                       <li key={feature} className="flex items-center gap-2 text-sm text-muted-foreground">
-                        <Check className="w-4 h-4 text-primary flex-shrink-0" />
+                        <Check className="w-4 h-4 text-primary shrink-0" />
                         {feature}
                       </li>
                     ))}
@@ -343,7 +343,7 @@ const Services = () => {
 
       {/* Process Section */}
       <AnimatedSection className="py-32 relative bg-secondary/20">
-        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
+        <div className="absolute top-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-primary/30 to-transparent" />
         
         <div className="container mx-auto px-6">
           <div className="text-center max-w-3xl mx-auto mb-20">
@@ -365,14 +365,14 @@ const Services = () => {
               >
                 {/* Timeline line */}
                 {index < process.length - 1 && (
-                  <div className="absolute left-[27px] top-16 bottom-0 w-px bg-gradient-to-b from-primary/50 to-accent/50" />
+                  <div className="absolute left-[27px] top-16 bottom-0 w-px bg-linear-to-b from-primary/50 to-accent/50" />
                 )}
                 
                 {/* Step number */}
-                <div className="flex-shrink-0">
+                <div className="shrink-0">
                   <motion.div 
                     whileHover={{ scale: 1.1 }}
-                    className="w-14 h-14 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center"
+                    className="w-14 h-14 rounded-full bg-linear-to-br from-primary to-accent flex items-center justify-center"
                   >
                     <span className="font-display font-bold text-primary-foreground">{item.step}</span>
                   </motion.div>
@@ -430,7 +430,7 @@ const Services = () => {
 
       {/* CTA Section */}
       <AnimatedSection className="py-32 relative">
-        <div className="absolute inset-0 bg-gradient-to-b from-secondary/50 to-background" />
+        <div className="absolute inset-0 bg-linear-to-b from-secondary/50 to-background" />
         
         <div className="container mx-auto px-6 relative z-10">
           <motion.div variants={fadeInUp} className="max-w-3xl mx-auto text-center">

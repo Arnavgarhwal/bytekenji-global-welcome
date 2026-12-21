@@ -124,13 +124,13 @@ const Work = () => {
           style={{ y: layer4Y, rotate: rotate1 }}
           animate={{ y: [-20, 20, -20] }}
           transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-1/4 left-[10%] w-24 h-24 rounded-2xl bg-gradient-to-br from-primary/20 to-accent/20 border border-primary/30 backdrop-blur-sm"
+          className="absolute top-1/4 left-[10%] w-24 h-24 rounded-2xl bg-linear-to-br from-primary/20 to-accent/20 border border-primary/30 backdrop-blur-sm"
         />
         <motion.div 
           style={{ y: layer4Y, rotate: rotate2 }}
           animate={{ y: [20, -20, 20] }}
           transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-1/3 right-[12%] w-20 h-20 rounded-xl bg-gradient-to-br from-accent/25 to-primary/25 border border-accent/30 backdrop-blur-sm"
+          className="absolute top-1/3 right-[12%] w-20 h-20 rounded-xl bg-linear-to-br from-accent/25 to-primary/25 border border-accent/30 backdrop-blur-sm"
         />
         <motion.div 
           style={{ y: layer3Y }}
@@ -208,7 +208,7 @@ const Work = () => {
                 onClick={() => setActiveFilter(category)}
                 className={`px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${
                   activeFilter === category
-                    ? "bg-gradient-to-r from-primary to-accent text-primary-foreground shadow-lg shadow-primary/30"
+                    ? "bg-linear-to-r from-primary to-accent text-primary-foreground shadow-lg shadow-primary/30"
                     : "bg-secondary/50 text-muted-foreground hover:bg-secondary hover:text-foreground border border-border/50"
                 }`}
               >
@@ -235,7 +235,7 @@ const Work = () => {
                   className="group relative"
                 >
                   <Link to={`/work/${project.id}`}>
-                    <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-accent/10 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity" />
+                    <div className="absolute inset-0 bg-linear-to-br from-primary/10 to-accent/10 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity" />
                     <div className="relative bg-card/60 backdrop-blur-sm border border-border/50 rounded-2xl overflow-hidden hover:border-primary/30 transition-all duration-300">
                       {/* Image */}
                       <div className="aspect-[4/3] relative overflow-hidden">
@@ -244,7 +244,7 @@ const Work = () => {
                           alt={project.title}
                           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                        <div className="absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                         
                         {/* Overlay Actions */}
                         <div className="absolute inset-0 flex items-center justify-center gap-4 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -296,7 +296,7 @@ const Work = () => {
 
       {/* Testimonials Section - Floating Infinite Carousel */}
       <AnimatedSection className="py-32 relative bg-secondary/20 overflow-hidden">
-        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
+        <div className="absolute top-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-primary/30 to-transparent" />
         
         <div className="container mx-auto px-6 mb-16">
           <div className="text-center max-w-3xl mx-auto">
@@ -342,7 +342,7 @@ const Work = () => {
 
       {/* CTA Section */}
       <AnimatedSection className="py-32 relative">
-        <div className="absolute inset-0 bg-gradient-to-b from-secondary/50 to-background" />
+        <div className="absolute inset-0 bg-linear-to-b from-secondary/50 to-background" />
         
         <div className="container mx-auto px-6 relative z-10">
           <motion.div variants={fadeInUp} className="max-w-3xl mx-auto text-center">

@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from "react";
+import { ClientOnly } from "@tanstack/react-router";
 import { MessageCircle, X, Send, Bot, User, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import genieImgAsset from "@/assets/genie.png.asset.json";
@@ -125,7 +126,9 @@ const SparkleParticles = ({ active }: { active: boolean }) => {
   return <div className="absolute inset-0 pointer-events-none z-50">{particles}</div>;
 };
 
-export const ChatBot = () => {
+export const ChatBot = () => <ClientOnly fallback={null}><ChatBotContent /></ClientOnly>;
+
+const ChatBotContent = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
   const [showSparkles, setShowSparkles] = useState(false);
@@ -210,12 +213,13 @@ export const ChatBot = () => {
   };
 
   const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    const container = messagesEndRef.current?.parentElement;
+    container?.scrollTo({ top: container.scrollHeight, behavior: "smooth" });
   };
 
   useEffect(() => {
-    scrollToBottom();
-  }, [messages]);
+    if (isOpen) scrollToBottom();
+  }, [messages, isOpen]);
 
   const createTypingSound = () => {
     try {
@@ -443,7 +447,7 @@ export const ChatBot = () => {
 
         <button
           onClick={handleOpen}
-          className={`relative w-14 h-14 rounded-full bg-gradient-to-br from-primary to-accent shadow-lg shadow-primary/30 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-xl hover:shadow-primary/40 ${isOpen || showGenieIntro ? "scale-0 opacity-0" : "scale-100 opacity-100"}`}
+          className={`relative w-14 h-14 rounded-full bg-linear-to-br from-primary to-accent shadow-lg shadow-primary/30 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-xl hover:shadow-primary/40 ${isOpen || showGenieIntro ? "scale-0 opacity-0" : "scale-100 opacity-100"}`}
           aria-label="Open chat"
         >
           <MessageCircle className="w-6 h-6 text-primary-foreground" />
@@ -458,7 +462,7 @@ export const ChatBot = () => {
         {/* Header */}
         <div className="flex items-center justify-between p-4 border-b border-border bg-secondary/50">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-linear-to-br from-primary to-accent flex items-center justify-center">
               <Bot className="w-5 h-5 text-primary-foreground" />
             </div>
             <div>
@@ -525,7 +529,7 @@ export const ChatBot = () => {
           {/* Fallback empty state without genie */}
           {messages.length === 0 && !showGenie && (
             <div className="text-center py-8">
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center mx-auto mb-4">
+              <div className="w-16 h-16 rounded-2xl bg-linear-to-br from-primary/20 to-accent/20 flex items-center justify-center mx-auto mb-4">
                 <Bot className="w-8 h-8 text-primary" />
               </div>
               <p className="text-muted-foreground text-sm">
@@ -540,10 +544,10 @@ export const ChatBot = () => {
               className={`flex gap-3 ${msg.role === "user" ? "flex-row-reverse" : ""}`}
             >
               <div
-                className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 ${
+                className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
                   msg.role === "user"
                     ? "bg-primary"
-                    : "bg-gradient-to-br from-primary to-accent"
+                    : "bg-linear-to-br from-primary to-accent"
                 }`}
               >
                 {msg.role === "user" ? (
@@ -565,7 +569,7 @@ export const ChatBot = () => {
           ))}
           {isLoading && messages[messages.length - 1]?.role === "user" && (
             <div className="flex gap-3 animate-fade-in">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center flex-shrink-0 animate-pulse-glow">
+              <div className="w-8 h-8 rounded-lg bg-linear-to-br from-primary to-accent flex items-center justify-center shrink-0 animate-pulse-glow">
                 <Bot className="w-4 h-4 text-primary-foreground" />
               </div>
               <div className="bg-secondary px-4 py-3 rounded-2xl rounded-tl-md">
@@ -589,7 +593,7 @@ export const ChatBot = () => {
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={handleKeyPress}
               placeholder="Type a message..."
-              className="flex-1 bg-background border border-border rounded-xl px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all"
+              className="flex-1 bg-background border border-border rounded-xl px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all"
             />
             <Button
               onClick={handleSend}

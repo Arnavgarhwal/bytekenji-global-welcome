@@ -93,7 +93,7 @@ const ProjectDetail = () => {
             alt={project.title}
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-t from-background via-background/60 to-transparent" />
         </motion.div>
         
         <motion.div 
@@ -256,7 +256,7 @@ const ProjectDetail = () => {
 
       {/* CTA Section */}
       <AnimatedSection className="py-32 relative">
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/5 to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-b from-transparent via-primary/5 to-transparent" />
         
         <div className="container mx-auto px-6 text-center relative z-10">
           <motion.h2 

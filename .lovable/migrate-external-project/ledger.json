@@ -3,98 +3,98 @@
     "capability": "code",
     "source": "React/Vite website with 16 routes and multilingual UI",
     "outcome": "preserve",
-    "status": "pending",
-    "next_action": "Inspect call sites and implement or document blocker"
+    "status": "verified",
+    "next_action": "All 16 original routes restored, representative detail routes and navigation checked; source design and brand icon restored."
   },
   {
     "capability": "schema",
     "source": "Supabase types and three Drizzle migrations",
     "outcome": "migrate",
-    "status": "pending",
-    "next_action": "Inspect call sites and implement or document blocker"
+    "status": "verified",
+    "next_action": "Tables, access functions, MFA recovery, default source offer template and private PDF bucket applied."
   },
   {
     "capability": "records",
     "source": "No application record export attached",
     "outcome": "migrate",
     "status": "pending",
-    "next_action": "Inspect call sites and implement or document blocker"
+    "next_action": "Attach CSV or JSON exports from the original project; no existing application records were bundled."
   },
   {
     "capability": "auth identities",
     "source": "Email/password admin login, MFA, staff invitation; no user export",
     "outcome": "migrate",
     "status": "pending",
-    "next_action": "Inspect call sites and implement or document blocker"
+    "next_action": "Attach original user IDs, verified emails, roles and staff details; confirm first-login email verification/password setup and MFA with an imported user."
   },
   {
     "capability": "authorization",
     "source": "Admin/staff roles and MFA-protected document operations",
     "outcome": "preserve",
-    "status": "pending",
-    "next_action": "Inspect call sites and implement or document blocker"
+    "status": "partially_verified",
+    "next_action": "Anonymous reads return no private rows; signed-out admin blocked. Signed-in staff/MFA create, issue, download and cross-user checks await user interaction."
   },
   {
     "capability": "uploaded file bytes",
     "source": "Bundled images/videos; existing private documents not bundled",
     "outcome": "preserve",
-    "status": "pending",
-    "next_action": "Inspect call sites and implement or document blocker"
+    "status": "partially_verified",
+    "next_action": "Bundled media moved to asset storage. Source logo pointer referenced another project without bytes: used bundled matching favicon. Attach existing private document PDFs."
   },
   {
     "capability": "external providers",
     "source": "Discord notifications and Lovable AI chat",
     "outcome": "preserve",
-    "status": "pending",
-    "next_action": "Inspect call sites and implement or document blocker"
+    "status": "partially_verified",
+    "next_action": "Discord delivery verified. AI call returned 402; workspace AI credits required. Retired Gemini 2.5 Flash replaced with designated Gemini 3.8 Flash."
   },
   {
     "capability": "public endpoints",
     "source": "Certificate verification, contact notifications, chat, password reset",
     "outcome": "preserve",
-    "status": "pending",
-    "next_action": "Inspect call sites and implement or document blocker"
+    "status": "partially_verified",
+    "next_action": "Same-origin form, chat and password-reset routes implemented. Form submit verified; invalid certificate check verified; email links and AI answer pending."
   },
   {
     "capability": "callbacks",
     "source": "Password reset redirect",
     "outcome": "preserve",
     "status": "pending",
-    "next_action": "Inspect call sites and implement or document blocker"
+    "next_action": "Verify invitation/recovery email opens this project reset-password page and permits password setup."
   },
   {
     "capability": "webhooks",
     "source": "Discord outbound webhook",
     "outcome": "preserve",
-    "status": "pending",
-    "next_action": "Inspect call sites and implement or document blocker"
+    "status": "verified",
+    "next_action": "Discord secret saved securely and synthetic contact request delivered successfully."
   },
   {
     "capability": "schedules",
     "source": "Cron auth helper; no scheduled job detected yet",
     "outcome": "preserve",
-    "status": "pending",
-    "next_action": "Inspect call sites and implement or document blocker"
+    "status": "not_applicable",
+    "next_action": "Only unused cron-auth helper found; no job, schedule target or runtime call site exists in supplied source."
   },
   {
     "capability": "secrets",
     "source": "Discord webhook missing; source environment excluded",
     "outcome": "preserve",
-    "status": "pending",
-    "next_action": "Inspect call sites and implement or document blocker"
+    "status": "verified",
+    "next_action": "Discord webhook securely supplied. Managed AI credentials already available."
   },
   {
     "capability": "cutover",
     "source": "Published domain and provider URLs must be updated after publishing",
     "outcome": "preserve",
     "status": "pending",
-    "next_action": "Inspect call sites and implement or document blocker"
+    "next_action": "Publish project; update custom domains and auth redirect configuration; keep old certificate verification URLs working for already issued PDFs."
   },
   {
     "capability": "verification",
     "source": "Pending migrated app checks",
     "outcome": "preserve",
-    "status": "pending",
-    "next_action": "Inspect call sites and implement or document blocker"
+    "status": "partially_verified",
+    "next_action": "13 tests passed, all public route checks passed, navigation and homepage visual checked, form saved and Discord sent; auth/MFA and PDF CRUD await imported user."
   }
 ]

@@ -102,7 +102,7 @@ export const statusesFor = (docType: DocType): DocStatus[] =>
 
 export const isDocType = (value: string | null): value is DocType => !!value && value in DOC_TYPES;
 
-const PUBLISHED_SITE = "https://bytekenji2.lovable.app";
+const PUBLISHED_SITE = "https://project--16816c3a-385f-4b0f-a95e-c123d38b0ae4.lovable.app";
 
 /**
  * The address printed in QR codes. Documents made from the editor preview must still open for

@@ -11,6 +11,7 @@ interface ScrollRevealProps {
   className?: string;
   once?: boolean;
   amount?: number;
+  revealImmediately?: boolean;
 }
 
 const animations: Record<AnimationType, Variants> = {
@@ -48,10 +49,12 @@ export const ScrollReveal = ({
   className = "",
   once = true,
   amount = 0.2,
+  revealImmediately = false,
 }: ScrollRevealProps) => {
   return (
     <motion.div
       initial="hidden"
+      {...(revealImmediately ? { animate: "visible" } : {})}
       whileInView="visible"
       viewport={{ once, amount }}
       variants={animations[animation]}

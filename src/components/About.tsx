@@ -21,7 +21,7 @@ export const About = () => {
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           <ScrollReveal animation="slideLeft">
             <div className="relative">
-              <div className="aspect-square rounded-3xl overflow-hidden bg-gradient-to-br from-primary/20 to-accent/20 p-1">
+              <div className="aspect-square rounded-3xl overflow-hidden bg-linear-to-br from-primary/20 to-accent/20 p-1">
                 <div className="w-full h-full rounded-[22px] overflow-hidden bg-secondary">
                   <img
                     src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=800&fit=crop"
@@ -61,7 +61,7 @@ export const About = () => {
               {features.map((feature) => (
                 <StaggerItem key={feature}>
                   <div className="flex items-center gap-3">
-                    <div className="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
+                    <div className="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center shrink-0">
                       <Check className="w-4 h-4 text-primary" />
                     </div>
                     <span className="text-foreground">{feature}</span>

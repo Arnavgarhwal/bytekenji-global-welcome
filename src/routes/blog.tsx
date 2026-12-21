@@ -39,8 +39,8 @@ const HeroCard = ({ post }: { post: typeof blogPosts[0] }) => {
             style={{ y: imgY, scale: imgScale }}
           />
           {/* Cinematic overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-r from-primary/10 via-transparent to-accent/10 mix-blend-overlay" />
+          <div className="absolute inset-0 bg-linear-to-t from-background via-background/60 to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-r from-primary/10 via-transparent to-accent/10 mix-blend-overlay" />
 
           {/* Film grain effect */}
           <div className="absolute inset-0 opacity-[0.03] bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIj48ZmlsdGVyIGlkPSJhIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjgiLz48L2ZpbHRlcj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWx0ZXI9InVybCgjYSkiIG9wYWNpdHk9IjEiLz48L3N2Zz4=')]" />
@@ -123,10 +123,10 @@ const BlogCard3D = ({
             className="w-full h-full object-cover transition-transform duration-700"
             style={{ y: springY, scale: 1.1 }}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-card via-card/40 to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-t from-card via-card/40 to-transparent" />
           
           {/* Cinematic light streak */}
-          <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+          <div className="absolute inset-0 bg-linear-to-br from-primary/5 via-transparent to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
         </div>
 
         {/* Content */}
@@ -152,11 +152,11 @@ const BlogCard3D = ({
           </motion.span>
 
           {/* Bottom glow */}
-          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-3/4 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-3/4 h-px bg-linear-to-r from-transparent via-primary/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
         </div>
 
         {/* 3D shine effect */}
-        <div className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-br from-white/[0.03] via-transparent to-transparent" />
+        <div className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-linear-to-br from-white/[0.03] via-transparent to-transparent" />
       </motion.article>
     </Link>
   );
@@ -240,7 +240,7 @@ const Blog = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <div className="w-1 h-10 bg-gradient-to-b from-primary to-primary/20 rounded-full" />
+            <div className="w-1 h-10 bg-linear-to-b from-primary to-primary/20 rounded-full" />
             <h2 className="font-display text-3xl md:text-4xl font-bold">
               Latest <span className="gradient-text">Stories</span>
             </h2>

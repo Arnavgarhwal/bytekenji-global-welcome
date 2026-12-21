@@ -52,7 +52,7 @@ export const TiltCard = ({ children, className, style, index = 0, floatAnimation
     >
       {/* Dynamic Glow */}
       <div 
-        className="absolute -inset-1 bg-gradient-to-r from-primary/40 via-accent/40 to-primary/40 rounded-3xl blur-xl transition-opacity duration-300 pointer-events-none"
+        className="absolute -inset-1 bg-linear-to-r from-primary/40 via-accent/40 to-primary/40 rounded-3xl blur-xl transition-opacity duration-300 pointer-events-none"
         style={{
           opacity: transform ? 0.7 : 0,
           background: `radial-gradient(circle at ${glowPosition.x}% ${glowPosition.y}%, hsl(var(--primary) / 0.5), hsl(var(--accent) / 0.3), transparent 70%)`,

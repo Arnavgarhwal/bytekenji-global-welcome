@@ -3,6 +3,7 @@ import { submissionSchema } from "@/lib/submissions";
 
 export const Route = createFileRoute("/api/public/discord-notify")({
   server: { handlers: { POST: async ({ request }) => {
+  if (request.headers.get("origin") !== new URL(request.url).origin) return Response.json({ error: "Invalid origin" }, { status: 403 });
     let input: unknown;
     try { input = await request.json(); } catch { return Response.json({ error: "Invalid request" }, { status: 400 }); }
     const parsed = submissionSchema.safeParse(input);

@@ -72,7 +72,7 @@ const Support = () => {
               return (
                 <StaggerItem key={option.title}>
                   <div className="bg-card/50 backdrop-blur-sm border border-border/30 rounded-2xl p-8 text-center hover:border-primary/50 transition-all">
-                    <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center mx-auto mb-4">
+                    <div className="w-14 h-14 rounded-xl bg-linear-to-br from-primary/20 to-accent/20 flex items-center justify-center mx-auto mb-4">
                       <Icon className="w-7 h-7 text-primary" />
                     </div>
                     <h3 className="font-display text-xl font-bold text-foreground mb-2">{option.title}</h3>

@@ -105,7 +105,7 @@ const GetStarted = () => {
       });
 
       if (error) {
-        console.error('Discord notification error:', error);
+        throw error;
       }
 
       toast({
@@ -115,12 +115,7 @@ const GetStarted = () => {
 
       setFormData({ name: "", email: "", company: "", service: "", budget: "", message: "" });
     } catch (error) {
-      console.error('Error submitting form:', error);
-      toast({
-        title: "Request Submitted!",
-        description: "We'll get back to you within 24 hours.",
-      });
-      setFormData({ name: "", email: "", company: "", service: "", budget: "", message: "" });
+      toast({ title: "Could not send your request", description: "Your details are still here. Please try again.", variant: "destructive" });
     } finally {
       setIsSubmitting(false);
     }

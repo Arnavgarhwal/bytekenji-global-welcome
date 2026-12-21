@@ -32,7 +32,7 @@ const ReadingProgressBar = () => {
 
   return (
     <motion.div
-      className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-primary via-primary/80 to-accent origin-left z-[100]"
+      className="fixed top-0 left-0 right-0 h-[3px] bg-linear-to-r from-primary via-primary/80 to-accent origin-left z-[100]"
       style={{ scaleX }}
     />
   );
@@ -200,7 +200,7 @@ const BlogDetail = () => {
               transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
             />
             <div className="absolute inset-0 opacity-[0.03] bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIj48ZmlsdGVyIGlkPSJhIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjgiLz48L2ZpbHRlcj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWx0ZXI9InVybCgjYSkiIG9wYWNpdHk9IjEiLz48L3N2Zz4=')]" />
-            <div className="absolute inset-0 bg-gradient-to-t from-background/20 via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-linear-to-t from-background/20 via-transparent to-transparent" />
           </motion.div>
 
           {/* Content with staggered paragraph reveals */}
@@ -265,7 +265,7 @@ const BlogDetail = () => {
                         alt={related.title}
                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-card via-card/30 to-transparent" />
+                      <div className="absolute inset-0 bg-linear-to-t from-card via-card/30 to-transparent" />
                     </div>
                     <div className="p-4">
                       <h4 className="font-display text-sm font-bold group-hover:text-primary transition-colors line-clamp-2">
@@ -273,7 +273,7 @@ const BlogDetail = () => {
                       </h4>
                       <p className="text-muted-foreground text-xs mt-1">{related.date}</p>
                     </div>
-                    <div className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-br from-primary/[0.03] via-transparent to-transparent" />
+                    <div className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-linear-to-br from-primary/[0.03] via-transparent to-transparent" />
                   </motion.div>
                 </Link>
               ))}

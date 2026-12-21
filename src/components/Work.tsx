@@ -133,7 +133,7 @@ export const Work = () => {
                             className="w-full h-full object-cover transition-all duration-700 group-hover:scale-110"
                           />
                         </div>
-                        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent opacity-60 group-hover:opacity-90 transition-opacity duration-500" />
+                        <div className="absolute inset-0 bg-linear-to-t from-background via-background/60 to-transparent opacity-60 group-hover:opacity-90 transition-opacity duration-500" />
                         <div className="absolute bottom-0 left-0 right-0 p-6 translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
                           <span className="text-primary text-sm font-medium uppercase tracking-wider">{project.category}</span>
                           <h3 className="font-display text-xl md:text-2xl font-bold mt-2 text-foreground drop-shadow-lg">{project.title}</h3>
@@ -156,7 +156,7 @@ export const Work = () => {
                           className="w-full h-full object-cover transition-all duration-700 group-hover:scale-110"
                         />
                       </div>
-                      <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent opacity-60 group-hover:opacity-90 transition-opacity duration-500" />
+                      <div className="absolute inset-0 bg-linear-to-t from-background via-background/60 to-transparent opacity-60 group-hover:opacity-90 transition-opacity duration-500" />
                       <div className="absolute bottom-0 left-0 right-0 p-6 translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
                         <span className="text-primary text-sm font-medium uppercase tracking-wider">{project.category}</span>
                         <h3 className="font-display text-xl md:text-2xl font-bold mt-2 text-foreground drop-shadow-lg">{project.title}</h3>

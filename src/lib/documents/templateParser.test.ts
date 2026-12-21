@@ -61,8 +61,8 @@ describe("QR rules per document type", () => {
   });
 
   it("never prints a preview or local address in a QR code", () => {
-    expect(publicSiteOrigin("http://localhost:8080")).toBe("https://bytekenji2.lovable.app");
-    expect(publicSiteOrigin("https://id-preview--abc.lovable.app")).toBe("https://bytekenji2.lovable.app");
+    expect(publicSiteOrigin("http://localhost:8080")).toBe("https://project--16816c3a-385f-4b0f-a95e-c123d38b0ae4.lovable.app");
+    expect(publicSiteOrigin("https://id-preview--abc.lovable.app")).toBe("https://project--16816c3a-385f-4b0f-a95e-c123d38b0ae4.lovable.app");
     expect(publicSiteOrigin("https://bytekenji.in")).toBe("https://bytekenji.in");
   });
 

@@ -5,6 +5,7 @@ import { streamChatCompletion, GatewayError } from "@lovable.dev/ai-gateway";
 const schema = z.object({ messages: z.array(z.object({ role: z.enum(["user", "assistant"]), content: z.string().min(1).max(6000) })).min(1).max(40) });
 
 export const Route = createFileRoute("/api/public/chat")({ server: { handlers: { POST: async ({ request }) => {
+  if (request.headers.get("origin") !== new URL(request.url).origin) return Response.json({ error: "Invalid origin" }, { status: 403 });
   try {
     const parsed = schema.safeParse(await request.json());
     if (!parsed.success) return Response.json({ error: "Please enter a message." }, { status: 400 });
