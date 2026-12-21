@@ -33,3 +33,4 @@ use the editor.
 - Keep the imported ByteKenji experience on TanStack Start with the compatibility shim for legacy navigation, so original page behaviour survives.
 - Use Lovable Cloud for accounts, document data and private PDFs; enforce roles and authenticator assurance in row policies.
 - Keep public HTTP services in TanStack server routes and AI calls on the Lovable Gateway SDK, so all server logic publishes together.
+- Model each internship once and link its offer letter and completion certificate to that record; keep status administrator-controlled and QR verification scoped to consented issued documents, so both documents stay consistent.

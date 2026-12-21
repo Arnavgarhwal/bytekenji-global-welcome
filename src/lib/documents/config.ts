@@ -1,3 +1,4 @@
+import { certificateHtml } from "./certificateLayouts";
 import type { SystemValues, TemplateField } from "./templateParser";
 
 export type DocType = "offer_letter" | "completion_certificate" | "letter_of_recommendation";
@@ -24,24 +25,10 @@ const OFFER_HTML = page(`${letterhead("Internship Offer Letter")}
 <p style="margin-top:44px">Warm regards,<br /><strong>ByteKenji</strong><br /><span style="color:#475569">Authorised signatory</span></p>
 <table style="position:absolute;left:72px;bottom:60px;border-collapse:collapse"><tr>
   <td style="padding:0 14px 0 0">{{qr_code}}</td>
-  <td style="font-family:Arial,Helvetica,sans-serif;font-size:11px;color:#475569;vertical-align:middle">Scan to visit ByteKenji<br />{{verification_url}}</td>
+  <td style="font-family:Arial,Helvetica,sans-serif;font-size:11px;color:#475569;vertical-align:middle">Scan to view internship details<br />{{verification_url}}</td>
 </tr></table>`);
 
-const CERTIFICATE_HTML = `<div style="width:794px;height:1123px;box-sizing:border-box;padding:28px;background:#ffffff;font-family:Georgia,'Times New Roman',serif;color:#0f172a">
-<div style="height:100%;box-sizing:border-box;border:3px solid #0a84ff;outline:1px solid #0f172a;outline-offset:-10px;padding:70px 60px;text-align:center;position:relative;line-height:1.6">
-  <div style="font-family:Arial,Helvetica,sans-serif;font-size:28px;font-weight:700">Byte<span style="color:#0a84ff">Kenji</span></div>
-  <div style="margin-top:46px;font-size:15px;letter-spacing:6px;color:#475569">CERTIFICATE OF</div>
-  <div style="font-size:40px;font-weight:700;margin-top:6px">Internship Completion</div>
-  <div style="margin-top:50px;font-size:16px;color:#475569">This is to certify that</div>
-  <div style="margin-top:14px;font-size:34px;font-weight:700;color:#0a84ff">{{recipient_name}}</div>
-  <div style="margin:26px auto 0;max-width:520px;font-size:16px">has successfully completed an internship as <strong>{{position}}</strong> in <strong>{{internship_field}}</strong> at ByteKenji from <strong>{{start_date}}</strong> to <strong>{{end_date}}</strong>, a tenure of <strong>{{tenure}}</strong>.</div>
-  <div style="margin-top:34px;font-size:14px;color:#475569">Issued on {{issue_date}} &middot; Certificate ID {{reference_no}}</div>
-  <table style="position:absolute;left:60px;right:60px;bottom:64px;width:calc(100% - 120px);border-collapse:collapse"><tr>
-    <td style="text-align:left;vertical-align:bottom;width:130px">{{qr_code}}</td>
-    <td style="text-align:left;vertical-align:bottom;font-family:Arial,Helvetica,sans-serif;font-size:10.5px;color:#475569;word-break:break-all">Scan to verify this certificate<br />{{verification_url}}</td>
-    <td style="text-align:right;vertical-align:bottom;font-size:14px;width:190px"><div style="border-top:1px solid #0f172a;padding-top:8px"><strong>ByteKenji</strong><br /><span style="color:#475569">Authorised signatory</span></div></td>
-  </tr></table>
-</div></div>`;
+const CERTIFICATE_HTML = certificateHtml("landscape");
 
 const LOR_HTML = page(`${letterhead("Letter of Recommendation")}
 <p><strong>To whom it may concern,</strong></p>
@@ -54,12 +41,15 @@ const LOR_HTML = page(`${letterhead("Letter of Recommendation")}
 </div>`);
 
 const internshipCore: TemplateField[] = [
-  field("recipient_name", "Recipient name"),
+  field("recipient_name", "Student Name"),
   field("position", "Position"),
-  field("internship_field", "Internship field"),
+  field("internship_field", "Internship Domain"),
+  field("branch", "Branch"),
+  field("stream_program", "Stream/Program"),
+  field("institute", "Institute"),
   field("start_date", "Start date", "date"),
   field("end_date", "End date", "date"),
-  field("tenure", "Tenure"),
+  field("tenure", "Duration"),
   field("issue_date", "Issue date", "date"),
 ];
 
@@ -73,7 +63,7 @@ export interface DocTypeConfig {
 }
 
 export const DOC_TYPES: Record<DocType, DocTypeConfig> = {
-  offer_letter: { label: "Offer letter", plural: "Offer letters", qr: "home", coreFields: internshipCore, defaultHtml: OFFER_HTML },
+  offer_letter: { label: "Offer letter", plural: "Offer letters", qr: "verify", coreFields: internshipCore, defaultHtml: OFFER_HTML },
   completion_certificate: { label: "Completion certificate", plural: "Certificates", qr: "verify", coreFields: internshipCore, defaultHtml: CERTIFICATE_HTML },
   letter_of_recommendation: {
     label: "Letter of recommendation",

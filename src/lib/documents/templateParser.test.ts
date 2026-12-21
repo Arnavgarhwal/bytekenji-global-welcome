@@ -39,10 +39,13 @@ describe("template placeholders", () => {
 });
 
 describe("QR rules per document type", () => {
-  it("offer letter QR points to the homepage and has no verification code", () => {
-    const system = buildSystemValues("offer_letter", { reference_no: "BK-OL-1", verification_code: null }, "https://example.test");
-    expect(system.verificationUrl).toBe("https://example.test/");
-    expect(system.verificationCode).toBeNull();
+  it("offer letter and certificate share the student QR destination", () => {
+    const doc = { reference_no: "BK-OL-1", verification_code: "ABCDEF0123456789ABCDEF01" };
+    const offer = buildSystemValues("offer_letter", doc, "https://example.test");
+    const certificate = buildSystemValues("completion_certificate", doc, "https://example.test");
+    expect(offer.verificationUrl).toBe("https://example.test/verify/ABCDEF0123456789ABCDEF01");
+    expect(offer.verificationUrl).toBe(certificate.verificationUrl);
+    expect(offer.verificationCode).toBe(certificate.verificationCode);
   });
 
   it("certificate QR points to its public verification page", () => {

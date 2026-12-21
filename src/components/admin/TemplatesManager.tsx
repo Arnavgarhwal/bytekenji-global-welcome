@@ -14,6 +14,8 @@ import { extractPlaceholders, fillTemplate } from "@/lib/documents/templateParse
 import { sanitizeDocumentHtml } from "@/lib/documents/renderPdf";
 import { DocumentPreview } from "./DocumentPreview";
 
+import { certificateHtml } from "@/lib/documents/certificateLayouts";
+
 const MAX_HTML = 200_000;
 const SAMPLE_QR = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=";
 const emptyForm = { id: "", name: "", docType: "offer_letter" as DocType, html: "" };
@@ -116,6 +118,7 @@ export const TemplatesManager = () => {
             </div>
             <div className="flex flex-wrap gap-2">
               <Button type="button" variant="outline" size="sm" onClick={() => setForm({ ...form, html: DOC_TYPES[form.docType].defaultHtml })}>Start from the ByteKenji layout</Button>
+              {form.docType === "completion_certificate" && <Button type="button" variant="outline" size="sm" onClick={() => setForm({ ...form, html: certificateHtml("portrait") })}>Start from portrait layout</Button>}
               <Button type="button" variant="outline" size="sm" asChild>
                 <label className="cursor-pointer"><Upload className="mr-2 h-4 w-4" /> Upload .html file<input type="file" accept=".html,.htm,text/html" className="sr-only" onChange={(event) => { void onFile(event.target.files?.[0]); event.target.value = ""; }} /></label>
               </Button>

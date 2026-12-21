@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Link, useLocation } from "@/lib/router-compat";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
-import byteKenjiLogo from "@/assets/bytekenji-logo.asset.json";
+import byteKenjiLogo from "@/assets/bytekenji-multicolor.asset.json";
 
 const navLinks = [
   { key: "services", href: "/services", isHash: false },
@@ -37,7 +37,7 @@ export const Navbar = () => {
           {/* Logo with 3D effect */}
           <Link to="/" className="flex items-center gap-3 group perspective-1000">
             <img
-              src="/favicon.png"
+              src={byteKenjiLogo.url} width={44} height={44}
               alt="ByteKenji"
               className="w-11 h-11 rounded-xl object-contain bg-background p-1 shadow-[0_8px_30px_rgb(0,0,0,0.12)] transition-all duration-500 group-hover:scale-110 group-hover:shadow-[0_20px_40px_hsl(var(--primary)/0.4)]"
             />

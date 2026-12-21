@@ -1,8 +1,8 @@
+import { documentDimensions } from "./certificateLayouts";
 import DOMPurify from "dompurify";
 import { DOC_TYPES, buildSystemValues, publicSiteOrigin, type DocType } from "./config";
 import { fillTemplate } from "./templateParser";
 
-const PAGE_WIDTH_PX = 794;
 
 /** Removes scripts and event handlers from a filled template before it is shown or printed. */
 export const sanitizeDocumentHtml = (html: string) =>
@@ -30,10 +30,12 @@ export const buildDocumentHtml = async (
 /** Draws the document onto A4 pages and returns the PDF file. */
 export const htmlToPdfBlob = async (safeHtml: string): Promise<Blob> => {
   const [{ default: html2canvas }, { jsPDF }] = await Promise.all([import("html2canvas-pro"), import("jspdf")]);
+  const dimensions = documentDimensions(safeHtml);
+  const PAGE_WIDTH_PX = dimensions.width;
   const frame = document.createElement("iframe");
   frame.setAttribute("sandbox", "allow-same-origin");
   frame.setAttribute("aria-hidden", "true");
-  frame.style.cssText = `position:fixed;left:-10000px;top:0;width:${PAGE_WIDTH_PX}px;height:1123px;border:0;`;
+  frame.style.cssText = `position:fixed;left:-10000px;top:0;width:${PAGE_WIDTH_PX}px;height:${dimensions.height}px;border:0;`;
   document.body.appendChild(frame);
   try {
     const frameDoc = frame.contentDocument!;
@@ -43,7 +45,7 @@ export const htmlToPdfBlob = async (safeHtml: string): Promise<Blob> => {
     await Promise.all(Array.from(frameDoc.images).map((image) => image.decode().catch(() => undefined)));
     const canvas = await html2canvas(frameDoc.body, { scale: 2, backgroundColor: "#ffffff", width: PAGE_WIDTH_PX, windowWidth: PAGE_WIDTH_PX, useCORS: true, logging: false });
 
-    const pdf = new jsPDF({ unit: "pt", format: "a4", compress: true });
+    const pdf = new jsPDF({ unit: "pt", format: "a4", orientation: dimensions.orientation, compress: true });
     const pageWidth = pdf.internal.pageSize.getWidth();
     const pageHeight = pdf.internal.pageSize.getHeight();
     const sliceHeight = Math.floor((canvas.width * pageHeight) / pageWidth);

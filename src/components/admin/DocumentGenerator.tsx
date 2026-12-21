@@ -16,6 +16,8 @@ import { buildDocumentHtml, downloadBlob, htmlToPdfBlob, pdfFileName } from "@/l
 import { DocumentPreview } from "./DocumentPreview";
 import { readImageFile } from "./readImageFile";
 
+import { certificateHtml, internshipValues, INTERNSHIP_STATUS_LABELS } from "@/lib/documents/certificateLayouts";
+
 const PAGE_SIZE = 20;
 type ReadyFile = { blob: Blob; filename: string };
 
@@ -28,6 +30,7 @@ export const DocumentGenerator = ({ docType, isAdmin }: { docType: DocType; isAd
   const [searchParams, setSearchParams] = useSearchParams();
   const page = Math.max(0, Math.floor(Number(searchParams.get("page"))) || 0);
   // Until the user picks one, the template marked as default for this document type is used.
+  const [internshipId, setInternshipId] = useState("new");
   const [chosenTemplate, setTemplateId] = useState<string | null>(null);
   const [values, setValues] = useState<Record<string, string>>({});
   const [consent, setConsent] = useState(false);
@@ -47,8 +50,8 @@ export const DocumentGenerator = ({ docType, isAdmin }: { docType: DocType; isAd
     },
   });
 
-  const templateId = chosenTemplate ?? templatesQuery.data?.find((template) => template.is_default)?.id ?? "builtin";
-  const templateHtml = templatesQuery.data?.find((template) => template.id === templateId)?.html ?? config.defaultHtml;
+  const templateId = chosenTemplate ?? templatesQuery.data?.find((template) => template.is_default)?.id ?? (docType === "completion_certificate" ? "builtin-landscape" : "builtin");
+  const templateHtml = templatesQuery.data?.find((template) => template.id === templateId)?.html ?? (docType === "completion_certificate" ? certificateHtml(templateId === "builtin-portrait" ? "portrait" : "landscape") : config.defaultHtml);
   const fields = useMemo(() => mergeFields(config.coreFields, extractPlaceholders(templateHtml)), [config, templateHtml]);
   const wantsSignatory = fields.some((field) => /^(recommender|signatory)_name$|^signature$/.test(field.key));
 
@@ -62,12 +65,22 @@ export const DocumentGenerator = ({ docType, isAdmin }: { docType: DocType; isAd
     },
   });
 
+  const internshipsQuery = useQuery({
+    queryKey: ["internship-records"],
+    enabled: config.qr === "verify",
+    queryFn: async () => {
+      const { data, error } = await supabase.from("internship_records").select("*").order("created_at", { ascending: false }).order("id").limit(100);
+      if (error) throw error;
+      return data ?? [];
+    },
+  });
+
   const documentsQuery = useQuery({
     queryKey: ["documents", docType, page],
     queryFn: async () => {
       const { data, error, count } = await supabase
         .from("internship_documents")
-        .select("id, reference_no, recipient_name, status, pdf_path, verification_code, created_at", { count: "exact" })
+        .select("id, reference_no, recipient_name, status, pdf_path, verification_code, created_at, internship_id, internship_records(internship_status)", { count: "exact" })
         .eq("doc_type", docType)
         .order("created_at", { ascending: false })
         .order("id")
@@ -88,6 +101,8 @@ export const DocumentGenerator = ({ docType, isAdmin }: { docType: DocType; isAd
   const refreshLists = () => Promise.all([
     queryClient.invalidateQueries({ queryKey: ["documents"] }),
     queryClient.invalidateQueries({ queryKey: ["document-stats"] }),
+    queryClient.invalidateQueries({ queryKey: ["internship-records"] }),
+    queryClient.invalidateQueries({ queryKey: ["verify-internship"] }),
   ]);
 
   /** Makes the PDF for a saved document, stores it privately and marks the document as issued. */
@@ -97,7 +112,7 @@ export const DocumentGenerator = ({ docType, isAdmin }: { docType: DocType; isAd
       .select("id, reference_no, verification_code, recipient_name, form_data, template_id")
       .eq("id", id).single();
     if (error) throw error;
-    let html = config.defaultHtml;
+    let html = docType === "completion_certificate" ? certificateHtml((doc.form_data as Record<string, string>)["certificate_layout"] === "portrait" ? "portrait" : "landscape") : config.defaultHtml;
     if (doc.template_id) {
       const { data: template } = await supabase.from("document_templates").select("html").eq("id", doc.template_id).maybeSingle();
       if (template) html = template.html;
@@ -114,6 +129,7 @@ export const DocumentGenerator = ({ docType, isAdmin }: { docType: DocType; isAd
 
   const resetForm = () => {
     setValues({});
+    setInternshipId("new");
     setConsent(false);
     setEditingId("");
     setTemplateId(null);
@@ -123,9 +139,11 @@ export const DocumentGenerator = ({ docType, isAdmin }: { docType: DocType; isAd
   const saveDocument = useMutation({
     mutationFn: async (issue: boolean) => {
       const formData = Object.fromEntries(fields.map((field) => [field.key, (values[field.key] ?? "").trim()]).filter(([, value]) => value !== ""));
+      if (docType === "completion_certificate" && templateId.startsWith("builtin")) formData["certificate_layout"] = templateId === "builtin-portrait" ? "portrait" : "landscape";
       const row = {
         doc_type: docType,
-        template_id: templateId === "builtin" ? null : templateId,
+        template_id: templateId.startsWith("builtin") ? null : templateId,
+        ...(config.qr === "verify" && internshipId !== "new" ? { internship_id: internshipId } : {}),
         recipient_name: formData.recipient_name ?? "",
         form_data: formData,
         consent_confirmed: true,
@@ -185,10 +203,11 @@ export const DocumentGenerator = ({ docType, isAdmin }: { docType: DocType; isAd
   }, "Could not download the PDF.");
 
   const editDraft = (id: string) => rowAction(id, async () => {
-    const { data, error } = await supabase.from("internship_documents").select("form_data, template_id").eq("id", id).single();
+    const { data, error } = await supabase.from("internship_documents").select("form_data, template_id, internship_id").eq("id", id).single();
     if (error) throw error;
-    setTemplateId(data.template_id && templatesQuery.data?.some((template) => template.id === data.template_id) ? data.template_id : "builtin");
+    setTemplateId(data.template_id && templatesQuery.data?.some((template) => template.id === data.template_id) ? data.template_id : docType === "completion_certificate" ? ((data.form_data as Record<string, string>)["certificate_layout"] === "portrait" ? "builtin-portrait" : "builtin-landscape") : "builtin");
     setValues(data.form_data as Record<string, string>);
+    setInternshipId(data.internship_id ?? "new");
     setConsent(false);
     setEditingId(id);
     setReadyFile(null);
@@ -222,6 +241,7 @@ export const DocumentGenerator = ({ docType, isAdmin }: { docType: DocType; isAd
   const renderField = (field: TemplateField) => {
     const id = `doc-${field.key}`;
     const value = values[field.key] ?? "";
+    const shared = internshipId !== "new" && ["recipient_name", "internship_field", "branch", "stream_program", "institute", "tenure", "start_date", "end_date"].includes(field.key);
     const label = <Label htmlFor={id}>{field.label}{!field.required && <span className="font-normal text-muted-foreground"> (optional)</span>}</Label>;
     if (field.type === "textarea") {
       return <div key={field.key} className="space-y-1.5 sm:col-span-2">{label}<Textarea id={id} rows={4} maxLength={4000} required={field.required} value={value} onChange={(event) => setValue(field.key, event.target.value)} /></div>;
@@ -239,7 +259,7 @@ export const DocumentGenerator = ({ docType, isAdmin }: { docType: DocType; isAd
         </div>
       );
     }
-    return <div key={field.key} className="space-y-1.5">{label}<Input id={id} type={field.type} maxLength={field.type === "text" ? 200 : undefined} required={field.required} value={value} onChange={(event) => setValue(field.key, event.target.value)} /></div>;
+    return <div key={field.key} className="space-y-1.5">{label}<Input id={id} readOnly={shared} type={field.type} maxLength={field.type === "text" ? 200 : undefined} required={field.required} value={value} onChange={(event) => setValue(field.key, event.target.value)} /></div>;
   };
 
   const total = documentsQuery.data?.total ?? 0;
@@ -252,7 +272,7 @@ export const DocumentGenerator = ({ docType, isAdmin }: { docType: DocType; isAd
           <h2 className="font-display text-lg font-semibold">{editingId ? `Edit draft ${config.label.toLowerCase()}` : `New ${config.label.toLowerCase()}`}</h2>
           <p className="mt-1 text-sm text-muted-foreground">
             {config.qr === "home" && "The PDF carries a QR code that opens the ByteKenji homepage."}
-            {config.qr === "verify" && "The PDF carries a QR code that opens a public page where employers can confirm the certificate."}
+            {config.qr === "verify" && "The offer letter and completion certificate share the same student QR page. Choose the existing internship when creating its second document."}
             {config.qr === "none" && "Recommendation letters carry no QR code and are never shown on the public verification page."}
           </p>
           <form ref={formRef} onSubmit={onSubmit} className="mt-5 space-y-5">
@@ -263,7 +283,7 @@ export const DocumentGenerator = ({ docType, isAdmin }: { docType: DocType; isAd
                 <Select key={templatesQuery.isSuccess ? "loaded" : "loading"} value={templateId} onValueChange={setTemplateId}>
                   <SelectTrigger id="doc-template"><SelectValue /></SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="builtin">ByteKenji basic layout</SelectItem>
+                    {docType === "completion_certificate" ? <><SelectItem value="builtin-landscape">ByteKenji Landscape (default)</SelectItem><SelectItem value="builtin-portrait">ByteKenji Portrait</SelectItem></> : <SelectItem value="builtin">ByteKenji basic layout</SelectItem>}
                     {(templatesQuery.data ?? []).map((template) => <SelectItem key={template.id} value={template.id}>{template.name}{template.is_default ? " (default)" : ""}</SelectItem>)}
                   </SelectContent>
                 </Select>
@@ -278,6 +298,13 @@ export const DocumentGenerator = ({ docType, isAdmin }: { docType: DocType; isAd
                 </div>
               )}
             </div>
+            {config.qr === "verify" && <div className="space-y-1.5"><Label htmlFor="doc-internship">Student internship</Label>
+              <Select value={internshipId} disabled={!!editingId} onValueChange={(id) => { setInternshipId(id); const record = internshipsQuery.data?.find((r) => r.id === id); if (record) setValues((current) => ({ ...current, ...internshipValues(record) })); else setValues({}); }}>
+                <SelectTrigger id="doc-internship"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="new">New student internship</SelectItem>{(internshipsQuery.data ?? []).map((record) => <SelectItem key={record.id} value={record.id}>{record.recipient_name} — {record.internship_field} — {record.start_date} ({record.verification_code.slice(-6)})</SelectItem>)}</SelectContent>
+              </Select>
+              {internshipsQuery.isError && <p role="alert" className="text-sm text-destructive">Could not load existing internships. Refresh before creating a second document.</p>}
+              {internshipId !== "new" && <p className="text-sm text-muted-foreground">Student details are shared with the original document. The QR code stays the same.</p>}
+            </div>}
             <div className="grid gap-4 sm:grid-cols-2">{fields.map(renderField)}</div>
             <label className="flex items-start gap-3 rounded-lg border border-border bg-background p-3 text-sm">
               <input type="checkbox" required checked={consent} onChange={(event) => setConsent(event.target.checked)} className="mt-1 accent-primary" />
@@ -311,7 +338,7 @@ export const DocumentGenerator = ({ docType, isAdmin }: { docType: DocType; isAd
           <>
             <div className="mt-4 overflow-x-auto">
               <Table>
-                <TableHeader><TableRow><TableHead>ID</TableHead><TableHead>Recipient</TableHead><TableHead>Status</TableHead><TableHead>Created</TableHead><TableHead className="text-right">Actions</TableHead></TableRow></TableHeader>
+                <TableHeader><TableRow><TableHead>ID</TableHead><TableHead>Recipient</TableHead><TableHead>Document status</TableHead>{config.qr === "verify" && <TableHead>Internship Status</TableHead>}<TableHead>Created</TableHead><TableHead className="text-right">Actions</TableHead></TableRow></TableHeader>
                 <TableBody>
                   {documentsQuery.data.rows.map((row) => (
                     <TableRow key={row.id}>
@@ -323,6 +350,7 @@ export const DocumentGenerator = ({ docType, isAdmin }: { docType: DocType; isAd
                           <SelectContent>{statusesFor(docType).map((status) => <SelectItem key={status} value={status}>{STATUS_LABELS[status]}</SelectItem>)}</SelectContent>
                         </Select>
                       </TableCell>
+                      {config.qr === "verify" && <TableCell>{isAdmin && row.internship_id ? <Select value={row.internship_records?.internship_status ?? "in_progress"} disabled={busyRow === row.id} onValueChange={(status) => void rowAction(row.id, async () => { const { error } = await supabase.rpc("set_internship_status", { p_id: row.internship_id!, p_status: status }); if (error) throw error; toast.success("Internship status updated for both documents."); }, "Could not update internship status.")}><SelectTrigger aria-label={`Internship status of ${row.reference_no}`} className="w-[150px]"><SelectValue /></SelectTrigger><SelectContent>{Object.entries(INTERNSHIP_STATUS_LABELS).map(([status, label]) => <SelectItem key={status} value={status}>{label}</SelectItem>)}</SelectContent></Select> : <span>{INTERNSHIP_STATUS_LABELS[row.internship_records?.internship_status ?? ""] ?? "—"}</span>}</TableCell>}
                       <TableCell className="whitespace-nowrap text-muted-foreground">{new Date(row.created_at).toLocaleDateString("en-GB")}</TableCell>
                       <TableCell>
                         <div className="flex flex-wrap justify-end gap-1">

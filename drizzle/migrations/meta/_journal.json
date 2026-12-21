@@ -8,6 +8,13 @@
       "when": 1797856359741,
       "tag": "0000_restore_bytekenji_documents_and_access",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797857310095,
+      "tag": "0001_shared_internship_verification",
+      "breakpoints": true
     }
   ]
 }

@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -130,6 +131,7 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
   useSmoothScroll();
   useEffect(() => { detectClientLanguage(); }, []);
 
@@ -142,7 +144,7 @@ function RootComponent() {
           <div className="relative" style={{ zIndex: 2 }}>
             <ScrollProgress /><ScrollToTop />
             <Outlet />
-            <AppointmentBooking />
+            {!/^\/admin(?:\/|$)/.test(pathname) && <AppointmentBooking />}
           </div>
         </TooltipProvider>
       </ThemeProvider>

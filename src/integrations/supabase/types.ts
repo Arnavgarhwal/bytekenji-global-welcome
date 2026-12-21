@@ -84,6 +84,7 @@ export type Database = {
           doc_type: Database["public"]["Enums"]["document_type"]
           form_data: NonNullable<Json>
           id: string
+          internship_id: string | null
           issued_at: string | null
           pdf_path: string | null
           qr_enabled: boolean
@@ -102,6 +103,7 @@ export type Database = {
           doc_type: Database["public"]["Enums"]["document_type"]
           form_data?: NonNullable<Json>
           id?: string
+          internship_id?: string | null
           issued_at?: string | null
           pdf_path?: string | null
           qr_enabled?: boolean
@@ -119,6 +121,7 @@ export type Database = {
           doc_type?: Database["public"]["Enums"]["document_type"]
           form_data?: NonNullable<Json>
           id?: string
+          internship_id?: string | null
           issued_at?: string | null
           pdf_path?: string | null
           qr_enabled?: boolean
@@ -131,6 +134,13 @@ export type Database = {
         }
         Relationships: [
           {
+            foreignKeyName: "internship_documents_internship_id_fkey"
+            columns: ["internship_id"]
+            isOneToOne: false
+            referencedRelation: "internship_records"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "internship_documents_template_id_fkey"
             columns: ["template_id"]
             isOneToOne: false
@@ -138,6 +148,55 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      internship_records: {
+        Row: {
+          branch: string
+          created_at: string
+          created_by: string
+          end_date: string
+          id: string
+          institute: string
+          internship_field: string
+          internship_status: string
+          recipient_name: string
+          start_date: string
+          stream_program: string
+          tenure: string
+          verification_code: string
+        }
+        ComputedFields: never
+        Insert: {
+          branch?: string
+          created_at?: string
+          created_by?: string
+          end_date?: string
+          id?: string
+          institute?: string
+          internship_field?: string
+          internship_status?: string
+          recipient_name: string
+          start_date?: string
+          stream_program?: string
+          tenure?: string
+          verification_code?: string
+        }
+        Update: {
+          branch?: string
+          created_at?: string
+          created_by?: string
+          end_date?: string
+          id?: string
+          institute?: string
+          internship_field?: string
+          internship_status?: string
+          recipient_name?: string
+          start_date?: string
+          stream_program?: string
+          tenure?: string
+          verification_code?: string
+        }
+        Relationships: []
       }
       mfa_recovery_codes: {
         Row: {
@@ -325,6 +384,10 @@ export type Database = {
         Args: { p_code_hashes: string[] }
         Returns: number
       }
+      set_internship_status: {
+        Args: { p_id: string; p_status: string }
+        Returns: undefined
+      }
       verify_certificate: {
         Args: { p_code: string }
         Returns: {
@@ -332,6 +395,20 @@ export type Database = {
           recipient_name: string
           reference_no: string
           status: string
+          tenure: string
+        }[]
+      }
+      verify_internship: {
+        Args: { p_code: string }
+        Returns: {
+          branch: string
+          end_date: string
+          institute: string
+          internship_field: string
+          internship_status: string
+          recipient_name: string
+          start_date: string
+          stream_program: string
           tenure: string
         }[]
       }
