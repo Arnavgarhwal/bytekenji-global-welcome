@@ -142,7 +142,7 @@ const Support = () => {
                   </StaggerItem>
                   <StaggerItem>
                     <a 
-                      href="https://x.com/DrizzlAi" 
+                      href="https://x.com/Byte_Kenji" 
                       target="_blank" 
                       rel="noopener noreferrer"
                       className="flex flex-col items-center gap-3 group"

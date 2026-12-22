@@ -113,7 +113,7 @@ export const Contact = () => {
                   </StaggerItem>
                   <StaggerItem>
                     <a 
-                      href="https://x.com/DrizzlAi" 
+                      href="https://x.com/Byte_Kenji" 
                       target="_blank" 
                       rel="noopener noreferrer"
                       className="flex flex-col items-center gap-3 group"
@@ -123,7 +123,7 @@ export const Contact = () => {
                       </div>
                       <div>
                         <div className="text-sm text-muted-foreground">Twitter/X</div>
-                        <div className="font-medium group-hover:text-primary transition-colors">@DrizzlAi</div>
+                        <div className="font-medium group-hover:text-primary transition-colors">@Byte_Kenji</div>
                       </div>
                     </a>
                   </StaggerItem>
