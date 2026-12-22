@@ -69,9 +69,10 @@ export const DocumentGenerator = ({ docType, isAdmin }: { docType: DocType; isAd
     queryKey: ["internship-records"],
     enabled: config.qr === "verify",
     queryFn: async () => {
-      const { data, error } = await supabase.from("internship_records").select("*").order("created_at", { ascending: false }).order("id").limit(100);
+      // "!inner" keeps only internships that still have at least one document, so deleted ones disappear from the list.
+      const { data, error } = await supabase.from("internship_records").select("*, internship_documents!inner(id)").order("created_at", { ascending: false }).order("id").limit(100);
       if (error) throw error;
-      return data ?? [];
+      return (data ?? []).map(({ internship_documents: _documents, ...record }) => record);
     },
   });
 

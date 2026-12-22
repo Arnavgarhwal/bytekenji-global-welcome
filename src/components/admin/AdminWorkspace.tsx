@@ -159,7 +159,7 @@ export const AdminWorkspace = ({ userEmail, role, onSignOut, onRegenerateCodes }
         <header className="sticky top-0 z-20 flex items-center justify-between gap-3 border-b border-border bg-background/95 px-5 py-3 backdrop-blur">
           <h1 className="font-display text-xl font-semibold">{title}</h1>
           <div className="flex items-center gap-2">
-            {isAdmin && <Button size="sm" onClick={() => setStaffOpen(true)}><Plus className="mr-1 h-4 w-4" /> Add Staff</Button>}
+            {isAdmin && <Button size="sm" onClick={() => setStaffOpen(true)}><Plus className="mr-1 h-4 w-4" /> Manage Staff</Button>}
             <DropdownMenu>
               <DropdownMenuTrigger asChild><Button variant="outline" size="icon" aria-label="Account menu"><UserRound className="h-4 w-4" /></Button></DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-64">

@@ -361,6 +361,17 @@ export type Database = {
         Returns: boolean
       }
       bind_invited_account: { Args: { p_user_id: string }; Returns: boolean }
+      remove_staff: { Args: { p_email: string }; Returns: boolean }
+      update_staff: {
+        Args: {
+          p_designation: string
+          p_email: string
+          p_full_name: string
+          p_role: Database["public"]["Enums"]["app_role"]
+          p_signature: string
+        }
+        Returns: boolean
+      }
       bootstrap_initial_admin: {
         Args: Record<PropertyKey, never>
         Returns: boolean
