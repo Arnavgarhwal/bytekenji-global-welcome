@@ -281,7 +281,7 @@ const Admin = () => {
 
   return (
     <main className="min-h-screen bg-background text-foreground px-5 py-12 md:py-20">
-      {alarm && <div aria-hidden="true" className="admin-alarm pointer-events-none fixed inset-0 z-50" />
+      {alarm && <div aria-hidden="true" className="admin-alarm pointer-events-none fixed inset-0 z-50" />}
       <div className="mx-auto max-w-3xl">
         <Link to="/" className="text-sm text-muted-foreground hover:text-foreground">← Back to ByteKenji</Link>
         <header className="mt-8 mb-10 flex items-center gap-4">
