@@ -126,7 +126,7 @@ const Support = () => {
                   </StaggerItem>
                   <StaggerItem>
                     <a 
-                      href="https://www.instagram.com/drizzlai/" 
+                      href="https://www.instagram.com/bytekenji/" 
                       target="_blank" 
                       rel="noopener noreferrer"
                       className="flex flex-col items-center gap-3 group"
