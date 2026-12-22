@@ -35,7 +35,7 @@ export const documentDimensions = (html: string) => html.includes('data-document
   ? { width: 1123, height: 794, orientation: 'landscape' as const }
   : { width: 794, height: 1123, orientation: 'portrait' as const };
 
-export const INTERNSHIP_STATUS_LABELS: Record<string, string> = { in_progress: 'In Progress', completed: 'Completed', cancelled: 'Cancelled' };
+export const INTERNSHIP_STATUS_LABELS: Record<string, string> = { not_started: 'Not Started', in_progress: 'In Progress', completed: 'Completed', cancelled: 'Cancelled' };
 export const internshipValues = (record: { recipient_name: string; internship_field: string; branch: string; stream_program: string; institute: string; tenure: string; start_date: string; end_date: string }) => ({
  recipient_name: record.recipient_name, internship_field: record.internship_field, branch: record.branch, stream_program: record.stream_program, institute: record.institute, tenure: record.tenure, start_date: record.start_date, end_date: record.end_date,
 });
