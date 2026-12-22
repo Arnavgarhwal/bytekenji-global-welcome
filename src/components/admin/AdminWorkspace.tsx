@@ -1,4 +1,5 @@
 import { Submissions } from "./Submissions";
+import { ExportExcelButton } from "./ExportExcelButton";
 import { useState } from "react";
 import { useSearchParams } from "@/lib/router-compat";
 import { useQuery } from "@tanstack/react-query";
@@ -32,7 +33,7 @@ const TYPE_TABS: { value: string; label: string }[] = [
   { value: "letter_of_recommendation", label: "LOR" },
 ];
 
-const Dashboard = ({ onOpen }: { onOpen: (view: View) => void }) => {
+const Dashboard = ({ onOpen, isAdmin }: { onOpen: (view: View) => void; isAdmin?: boolean }) => {
   const [searchParams, setSearchParams] = useSearchParams();
   const typeParam = searchParams.get("type");
   const typeFilter = isDocType(typeParam) ? typeParam : "all";
@@ -73,6 +74,7 @@ const Dashboard = ({ onOpen }: { onOpen: (view: View) => void }) => {
 
   return (
     <div className="space-y-6">
+      {isAdmin && <div className="flex justify-end"><ExportExcelButton /></div>}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {kpis.map((kpi) => (
           <div key={kpi.label} className="rounded-xl border border-border bg-card px-4 py-3">
@@ -172,7 +174,7 @@ export const AdminWorkspace = ({ userEmail, role, onSignOut, onRegenerateCodes }
           </div>
         </header>
         <main className="p-5">
-          {view === "dashboard" && <><Dashboard onOpen={openView} />{isAdmin && <Submissions />}</>}
+          {view === "dashboard" && <><Dashboard onOpen={openView} isAdmin={isAdmin} />{isAdmin && <Submissions />}</>}
           {DOC_TYPE_ORDER.includes(view as DocType) && <DocumentGenerator key={view} docType={view as DocType} isAdmin={isAdmin} />}
           {view === "templates" && isAdmin && <TemplatesManager />}
         </main>
