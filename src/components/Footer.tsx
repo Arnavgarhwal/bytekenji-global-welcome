@@ -1,4 +1,4 @@
-import { Linkedin, Instagram } from "lucide-react";
+import { Mail, Linkedin, Instagram } from "lucide-react";
 import { Link } from "@/lib/router-compat";
 import byteKenjiLogo from "@/assets/bytekenji-multicolor.asset.json";
 
@@ -10,6 +10,7 @@ const XIcon = ({ className }: { className?: string }) => (
 );
 
 const socialLinks = [
+  { icon: Mail, href: "mailto:team@bytekenji.in", label: "Email" },
   { icon: XIcon, href: "https://x.com/Byte_Kenji", label: "X" },
   { icon: Linkedin, href: "https://www.linkedin.com/company/bytekenji/", label: "LinkedIn" },
   { icon: Instagram, href: "https://www.instagram.com/bytekenji/", label: "Instagram" },
@@ -61,7 +62,7 @@ export const Footer = () => {
                 <a
                   key={social.label}
                   href={social.href}
-                  target="_blank"
+                  target={social.href.startsWith("mailto:") ? undefined : "_blank"}
                   rel="noopener noreferrer"
                   className="w-10 h-10 rounded-lg bg-secondary hover:bg-primary/20 flex items-center justify-center transition-colors group"
                   aria-label={social.label}
