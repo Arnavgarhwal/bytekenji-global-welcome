@@ -365,3 +365,13 @@
 @utility animate-genie-float{animation:genie-float 3s ease-in-out infinite;}
 @utility animate-smoke-wisp{animation:smoke-wisp 3s ease-in-out infinite;}
 @utility animate-genie-intro{animation:genie-intro 4.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;}
+
+/* Wrong admin password: red blink across the whole page for 5 seconds */
+@keyframes admin-alarm-blink {
+  0%, 100% { background-color: rgba(239, 68, 68, 0); }
+  50% { background-color: rgba(239, 68, 68, 0.35); }
+}
+.admin-alarm { animation: admin-alarm-blink 0.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .admin-alarm { animation: none; background-color: rgba(239, 68, 68, 0.2); }
+}

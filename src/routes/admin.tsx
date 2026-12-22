@@ -39,6 +39,7 @@ const Admin = () => {
   const [recoveryAccepted, setRecoveryAccepted] = useState(false);
   const [refreshKey, setRefreshKey] = useState(0);
   const [signingIn, setSigningIn] = useState(false);
+  const [alarm, setAlarm] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -176,7 +177,12 @@ const Admin = () => {
     setSigningIn(true);
     try {
       const { data, error } = await invokeAppFunction("admin-sign-in", { body: { email: email.trim(), password } });
-      if (error) { setErrorMessage(error.message); return; }
+      if (error) {
+        setErrorMessage(error.message);
+        setAlarm(true);
+        setTimeout(() => setAlarm(false), 5000);
+        return;
+      }
       if (!data?.session?.access_token || !data.session.refresh_token) {
         setErrorMessage("Could not finish sign-in. Please try again.");
         return;
@@ -275,6 +281,7 @@ const Admin = () => {
 
   return (
     <main className="min-h-screen bg-background text-foreground px-5 py-12 md:py-20">
+      {alarm && <div aria-hidden="true" className="admin-alarm pointer-events-none fixed inset-0 z-50" />}
       <div className="mx-auto max-w-3xl">
         <Link to="/" className="text-sm text-muted-foreground hover:text-foreground">← Back to ByteKenji</Link>
         <header className="mt-8 mb-10 flex items-center gap-4">
