@@ -47,7 +47,12 @@ const Admin = () => {
       setUserEmail(user?.email ?? "");
       setStage(user ? "checking" : "signed-out");
     };
-    supabase.auth.getSession().then(({ data }) => applySession(data.session?.user ?? null)).catch(() => {
+    // Security: every time the admin page is loaded or refreshed, any saved session is ended so the
+    // admin must sign in again (password + authenticator code).
+    supabase.auth.getSession().then(async ({ data }) => {
+      if (data.session) await supabase.auth.signOut({ scope: "local" });
+      applySession(null);
+    }).catch(() => {
       if (active) {
         setErrorMessage("Could not check your session. Please reload and sign in again.");
         setStage("error");
