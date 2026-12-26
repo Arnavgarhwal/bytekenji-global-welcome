@@ -1,7 +1,8 @@
 import { invokeAppFunction } from "@/lib/app-endpoints";
 import { createFileRoute } from "@tanstack/react-router";
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 import { Link } from "@/lib/router-compat";
+import { OtpKey } from "@/components/admin/otp-key/OtpKey";
 import { ArrowRight, ShieldCheck, ShieldEllipsis } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
@@ -40,6 +41,8 @@ const Admin = () => {
   const [refreshKey, setRefreshKey] = useState(0);
   const [signingIn, setSigningIn] = useState(false);
   const [alarm, setAlarm] = useState(false);
+  // While the lock animation plays, a successful code must not swap the screen away from under it.
+  const otpHold = useRef(false);
 
   useEffect(() => {
     let active = true;
@@ -61,6 +64,7 @@ const Admin = () => {
     });
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
       if (event === "INITIAL_SESSION") return;
+      if (event === "MFA_CHALLENGE_VERIFIED" && otpHold.current) return;
       applySession(session?.user ?? null);
       if (active && session?.user) setRefreshKey((key) => key + 1);
       if (active && !session) {
@@ -222,6 +226,21 @@ const Admin = () => {
     setRefreshKey((key) => key + 1);
   };
 
+  const verifyWithLock = async (code: string) => {
+    if (!factorId) return { ok: false };
+    otpHold.current = true;
+    const { error } = await supabase.auth.mfa.challengeAndVerify({ factorId, code });
+    if (error) otpHold.current = false;
+    return { ok: !error };
+  };
+
+  const finishTotp = () => {
+    otpHold.current = false;
+    setTotpCode("");
+    setQrCode("");
+    setRefreshKey((key) => key + 1);
+  };
+
   const useRecoveryCode = async (event: FormEvent) => {
     event.preventDefault();
     setErrorMessage("");
@@ -344,20 +363,14 @@ const Admin = () => {
               <div className="mt-5 space-y-4">
                 <p className="text-sm text-muted-foreground">Set up a time-based code in Google Authenticator or another TOTP app. You must verify a code before any staff tools are unlocked.</p>
                 {qrCode ? <img className="mx-auto h-52 w-52 rounded-xl bg-white p-3" src={qrCode} alt="Scan this QR code with your authenticator app" /> : <Button onClick={beginTotpSetup}>Set up authenticator</Button>}
-                {qrCode && <form onSubmit={verifyTotp} className="space-y-3">
-                  <label htmlFor="setup-totp" className="block text-sm font-medium">Enter the six-digit code shown in your app</label>
-                  <Input id="setup-totp" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9 ]{6,8}" maxLength={8} required value={totpCode} onChange={(event) => setTotpCode(event.target.value)} />
-                  <Button type="submit" className="w-full">Verify and continue</Button>
-                </form>}
+                {qrCode && <div className="pt-2"><OtpKey theme="dark" onVerify={verifyWithLock} onContinue={finishTotp} /></div>}
               </div>
             )}
             {stage === "verify" && (
-              <form onSubmit={verifyTotp} className="mt-5 space-y-4">
-                <p className="text-sm text-muted-foreground">Enter the current code from your authenticator app to continue.</p>
-                <Input aria-label="Authenticator code" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9 ]{6,8}" maxLength={8} required value={totpCode} onChange={(event) => setTotpCode(event.target.value)} />
-                <Button type="submit" className="w-full">Verify code</Button>
-                <button type="button" className="text-sm text-primary underline" onClick={() => setStage("recovery")}>Use a recovery code instead</button>
-              </form>
+              <div className="mt-5 space-y-4">
+                <OtpKey theme="dark" onVerify={verifyWithLock} onContinue={finishTotp} />
+                <div className="text-center"><button type="button" className="text-sm text-primary underline" onClick={() => setStage("recovery")}>Use a recovery code instead</button></div>
+              </div>
             )}
             {stage === "recovery" && (
               <form onSubmit={useRecoveryCode} className="mt-5 space-y-4">
