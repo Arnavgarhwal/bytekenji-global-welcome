@@ -407,4 +407,4 @@ const Admin = () => {
 };
 
 
-export const Route = createFileRoute("/admin")({ component: Admin, head: () => ({ meta: [{ title: "Admin | ByteKenji" }, { name: "description", content: "Explore ByteKenji admin." }, { property: "og:title", content: "Admin | ByteKenji" }, { property: "og:description", content: "Explore ByteKenji admin." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }) });
+export const Route = createFileRoute("/malik")({ component: Admin, head: () => ({ meta: [{ title: "Admin | ByteKenji" }, { name: "description", content: "Explore ByteKenji admin." }, { property: "og:title", content: "Admin | ByteKenji" }, { property: "og:description", content: "Explore ByteKenji admin." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }) });

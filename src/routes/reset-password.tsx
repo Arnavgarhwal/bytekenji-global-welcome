@@ -95,7 +95,7 @@ const ResetPassword = () => {
   return (
     <main className="min-h-screen bg-background text-foreground px-5 py-12 md:py-20">
       <div className="mx-auto max-w-xl">
-        <Link to="/admin" className="text-sm text-muted-foreground hover:text-foreground">← Back to admin sign-in</Link>
+        <Link to="/malik" className="text-sm text-muted-foreground hover:text-foreground">← Back to admin sign-in</Link>
         <header className="mt-8 mb-10 flex items-center gap-4">
           <div className="grid h-12 w-12 place-items-center rounded-2xl bg-primary/10 text-primary"><KeyRound /></div>
           <div>
@@ -112,7 +112,7 @@ const ResetPassword = () => {
           <section className="rounded-2xl border border-border bg-card p-6 md:p-8">
             <h2 className="font-display text-xl font-semibold">This link can't be used</h2>
             <p className="mt-2 text-sm text-muted-foreground">It may have expired or already been used. Request a new one from the admin sign-in page.</p>
-            <Button className="mt-6" onClick={() => navigate("/admin")}>Go to admin sign-in</Button>
+            <Button className="mt-6" onClick={() => navigate("/malik")}>Go to admin sign-in</Button>
           </section>
         )}
 
@@ -139,7 +139,7 @@ const ResetPassword = () => {
           <section className="rounded-2xl border border-primary/30 bg-card p-6 md:p-8">
             <h2 className="font-display text-xl font-semibold">Password saved</h2>
             <p className="mt-2 text-sm text-muted-foreground">Continue to the admin workspace. You'll be asked for your Google Authenticator code before any tools open.</p>
-            <Button className="mt-6" onClick={() => navigate("/admin")}>Continue to admin</Button>
+            <Button className="mt-6" onClick={() => navigate("/malik")}>Continue to admin</Button>
           </section>
         )}
       </div>
